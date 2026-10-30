@@ -1,10 +1,19 @@
 /* ── INSTALACIÓN Y FUNCIONAMIENTO SIN INTERNET ─────────────────────
-   Registra el service worker y, cuando el navegador lo permite, ofrece
-   instalar la página como aplicación.
+   Registra el service worker y maneja el botón de descarga del menú
+   (#instalarBtn, al lado del carrito), que instala la página como app.
 
    El service worker se registra siempre (es lo que hace que funcione
-   sin señal). El botón de instalar solo sale si el navegador avisa de
-   que se puede, y no se insiste a quien ya dijo que no. */
+   sin señal) y en todas las páginas. El botón solo existe en la portada.
+
+   Ya no hay aviso automático: antes salía uno abajo cuando el navegador
+   quería, que era "de vez en cuando" y nunca en iPhone. Ahora instalar
+   es siempre decisión de la persona, con el botón:
+   - Si el navegador deja instalar con un toque (Chrome o Samsung en
+     Android), el botón abre su ventana de instalar.
+   - Si no deja (iPhone, o un Android que todavía no lo permite), abre
+     #instalarOverlay con los pasos para hacerlo a mano.
+   El botón solo se ve hasta 950px (celulares y tabletas, en layout.css)
+   y se esconde si la página ya se abrió como app. */
 (function () {
   'use strict';
 
@@ -17,46 +26,75 @@
     });
   }
 
-  var aviso = null;
-  var CLAVE = 'botanica_instalar_no';
+  /* El aviso viejo guardaba aquí el «Ahora no». Ya no se usa ni se
+     declara en cookies.html, así que se borra de quien lo tenga. */
+  try { localStorage.removeItem('botanica_instalar_no'); } catch (_) {}
+
+  var btn = document.getElementById('instalarBtn');
+  var overlay = document.getElementById('instalarOverlay');
+  if (!btn || !overlay) return;
+
+  /* Abierta ya como app: no hay nada que instalar */
+  var esApp = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) ||
+              window.navigator.standalone === true;
+  if (esApp) return;
+
+  /* iPadOS se presenta como Mac; se distingue porque tiene pantalla táctil */
+  var esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+              (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  overlay.querySelector(esIOS ? '.inst-otro' : '.inst-ios').hidden = true;
+
+  var permiso = null;   /* el evento del navegador, cuando deja instalar */
 
   window.addEventListener('beforeinstallprompt', function (ev) {
-    ev.preventDefault();
+    ev.preventDefault();   /* sin su aviso propio: se instala desde el botón */
+    permiso = ev;
+  });
 
-    try { if (localStorage.getItem(CLAVE) === '1') return; } catch (_) {}
+  window.addEventListener('appinstalled', function () {
+    permiso = null;
+    btn.hidden = true;
+    cerrarPasos();
+  });
 
-    aviso = document.createElement('div');
-    aviso.className = 'pwa-aviso';
-    aviso.setAttribute('role', 'dialog');
-    aviso.setAttribute('aria-label', 'Instalar Alma Botánica');
-    aviso.innerHTML =
-      '<img class="pwa-logo" src="/img/Img%20Logo/LOGO%20-%20ALMA%20BOTANICA.webp" alt="" width="500" height="500">' +
-      '<div class="pwa-txt">' +
-        '<p class="pwa-t">Tenla siempre a mano</p>' +
-        '<p class="pwa-d">Instala Alma Botánica y ábrela como una app, incluso sin internet.</p>' +
-      '</div>' +
-      '<div class="pwa-btns">' +
-        '<button type="button" class="pwa-si">Instalar</button>' +
-        '<button type="button" class="pwa-no">Ahora no</button>' +
-      '</div>';
-    document.body.appendChild(aviso);
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () { aviso.classList.add('vis'); });
+  btn.hidden = false;
+
+  function medir(nombre, datos) {
+    if (typeof window.gtag === 'function') window.gtag('event', nombre, datos);
+  }
+
+  function abrirPasos() {
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (window.almaCapas) window.almaCapas.abrir(overlay, document.getElementById('instalarOk'));
+    medir('pwa_instrucciones', { sistema: esIOS ? 'ios' : 'otro' });
+  }
+
+  function cerrarPasos() {
+    if (!overlay.classList.contains('open')) return;
+    overlay.classList.remove('open');
+    if (window.almaCapas) {
+      window.almaCapas.ajustarScroll();
+      window.almaCapas.cerrar(overlay);
+    } else {
+      document.body.style.overflow = '';
+    }
+  }
+
+  btn.addEventListener('click', function () {
+    if (!permiso) { abrirPasos(); return; }
+    var ev = permiso;
+    permiso = null;   /* el navegador solo deja usarlo una vez */
+    ev.prompt();
+    ev.userChoice.then(function (r) {
+      medir('pwa_instalar', { respuesta: r.outcome });
     });
+  });
 
-    aviso.querySelector('.pwa-si').addEventListener('click', function () {
-      aviso.classList.remove('vis');
-      ev.prompt();
-      ev.userChoice.then(function (r) {
-        if (typeof window.gtag === 'function') {
-          window.gtag('event', 'pwa_instalar', { respuesta: r.outcome });
-        }
-      });
-    });
-
-    aviso.querySelector('.pwa-no').addEventListener('click', function () {
-      aviso.classList.remove('vis');
-      try { localStorage.setItem(CLAVE, '1'); } catch (_) {}
-    });
+  document.getElementById('instalarOk').addEventListener('click', cerrarPasos);
+  document.getElementById('instalarClose').addEventListener('click', cerrarPasos);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) cerrarPasos(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && window.almaCapas && window.almaCapas.arriba() === overlay) cerrarPasos();
   });
 })();

@@ -20,7 +20,7 @@
    Este archivo se carga antes que cart.js y forms.js, que lo usan. */
 window.almaCapas = (function () {
   var ABIERTAS = '.modal-overlay.open, .cart-overlay.open, .cart-confirm-overlay.open, ' +
-                 '.lb-overlay.open, .rc-lightbox.open, .ann-overlay.open, .mob-menu.open';
+                 '.lb-overlay.open, .rc-lightbox.open, .ann-overlay.open, .mob-menu.open, .inst-overlay.open';
   var ENFOCABLES = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
   var pila = [];
 

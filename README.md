@@ -8,7 +8,7 @@
 [![CSS](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)](/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](/)
 
-**🌐 URL en vivo:** [alma-botanica.store](https://alma-botanica.store/) · **Última actualización:** 15 de octubre de 2026 (hora de Colombia)
+**🌐 URL en vivo:** [alma-botanica.store](https://alma-botanica.store/) · **Última actualización:** 30 de octubre de 2026 (hora de Colombia)
 
 ---
 
@@ -16,10 +16,14 @@
 
 > **Para quien retome esto más adelante (persona o sesión nueva): empieza por aquí.**
 
-**Última sesión de trabajo:** 14 y 15 de octubre de 2026
-**Rama de esa sesión:** `claude/epic-lovelace-jl2sda` · todos sus commits ya están en `main`
-**Versión publicada al cerrar:** v1.4, en vivo desde el 15 de octubre de 2026 (ver el historial en "Versión de la página")
-**Qué se hizo:** revisión completa del sitio; página más corta; arreglo de
+**Última sesión de trabajo:** 30 de octubre de 2026 — **v1.5**: botón
+**"Descargar la app"** al lado del carrito, solo en celulares y tabletas
+(hasta 950px), y fuera el aviso automático de instalar (ver "Instalar la
+página como app"). **Lo siguiente que se va a hablar:** un diseño de
+Halloween para la página.
+**Versión publicada al cerrar:** v1.5, en vivo desde el 30 de octubre de 2026 (ver el historial en "Versión de la página")
+
+**Sesión anterior (14 y 15 de octubre de 2026, v1.3 y v1.4):** revisión completa del sitio; página más corta; arreglo de
 los fallos del carrito; textos de productos, kits, preguntas frecuentes y
 políticas puestos de acuerdo entre sí y con lo que el sitio hace de verdad;
 catálogo en PDF regenerado. Después, cinco rondas de revisión independiente
@@ -41,6 +45,7 @@ cliente (ver "WhatsApp: todo mensaje dice que viene de la página").
 | **Políticas** | La de cookies declara todo lo que se guarda en el navegador; envíos, FAQ y PDF dicen lo mismo (solo Cartagena) |
 | **Catálogo en PDF** | 16 páginas, 5,7 MB, regenerado con los textos nuevos y vigencia de octubre de 2026 |
 | **WhatsApp** | Los 28 enlaces del HTML, el de `llms.txt` y los 5 mensajes que arma el JavaScript (botón flotante, ficha, carrito, test y reseñas) empiezan con el saludo "Vengo de la página web"; probado en las 7 páginas, también sin JavaScript |
+| **Instalar como app** | Botón de descarga junto al carrito hasta 950px: instala con un toque donde el navegador lo deja y, si no (iPhone), enseña los pasos. Probado de 320 a 960px cada 5px, en Chromium y en WebKit (iPhone) |
 | **Ventanas y teclado** | Ninguna ventana cerrada se toca ni se enfoca; el foco entra y vuelve; Escape cierra solo la de arriba; todo se puede usar sin ratón |
 | **Rendimiento** | `width`/`height` en las imágenes (CLS), caché de un año versionada con `?v=` |
 
@@ -87,6 +92,7 @@ Ninguna pendiente. Si surgen nuevas, este es el sitio para anotarlas.
 - [Sobre la marca](#-sobre-la-marca)
 - [Qué puede hacer la página](#-qué-puede-hacer-la-página)
 - [WhatsApp: todo mensaje dice que viene de la página](#-whatsapp-todo-mensaje-dice-que-viene-de-la-página)
+- [Instalar la página como app](#-instalar-la-página-como-app)
 - [Características del sitio](#-características-del-sitio)
 - [Páginas legales](#-páginas-legales)
 - [Cómo funciona el banner de cookies](#-cómo-funciona-el-banner-de-cookies)
@@ -236,7 +242,7 @@ Por eso el sitio funciona así:
 3. Si acepta, se activan en ese momento. Si rechaza, no se activa nada y el banner no vuelve a aparecer.
 4. La decisión se guarda en su propio navegador y puede cambiarla cuando quiera con el enlace **"Configuración de cookies"** que está en el pie de todas las páginas.
 
-Lo que el propio sitio guarda en el navegador para que funcionen el carrito, los datos de entrega, el aviso de instalar, el video y el modo sin internet **no** pasa por el banner: se queda en el dispositivo y está declarado, uno por uno, en la tabla de `cookies.html`.
+Lo que el propio sitio guarda en el navegador para que funcionen el carrito, los datos de entrega, el video y el modo sin internet **no** pasa por el banner: se queda en el dispositivo y está declarado, uno por uno, en la tabla de `cookies.html`.
 
 Todo eso vive en `js/cookies.js`. **Importante para quien edite el sitio:** `js/analytics.js` y `js/hotjar.js` ya no se enlazan en el `<head>`. Si alguien los vuelve a poner ahí, el sitio deja de cumplir la norma.
 
@@ -365,7 +371,7 @@ ALMA-BOTANICA/
 │   ├── resenas.js          # Sección de reseñas y su JSON-LD
 │   ├── resenas-datos.js    # ← LAS RESEÑAS (las pone Rosa)
 │   ├── extras.js           # Comparador, regalo y datos de entrega
-│   ├── pwa.js              # Registra sw.js y ofrece instalar la página
+│   ├── pwa.js              # Registra sw.js y maneja el botón "Descargar la app"
 │   ├── analytics.js        # Google Analytics (lo carga cookies.js)
 │   ├── hotjar.js           # ContentSquare/Hotjar (lo carga cookies.js)
 │   ├── catalogo.js         # Saludo personalizado en catalogo.html
@@ -440,7 +446,7 @@ Además del catálogo, el carrito y el pedido por WhatsApp de siempre:
 | **Pedidos recientes** | Aviso discreto de lo que otras personas acaban de pedir | `js/social.js` + `js/pedidos.js` |
 | **WhatsApp con contexto** | Todo mensaje empieza con "Vengo de la página web"; el del botón flotante cambia según la sección y avisa de lo que hay en el carrito | `js/wa.js` + `js/whatsapp.js` |
 | **Reseñas** | Con nota media y estrellas en Google cuando sean reales | `js/resenas.js` |
-| **Sin internet + instalable** | La página abre sin señal y se puede instalar como app | `sw.js` + `js/pwa.js` |
+| **Sin internet + instalable** | La página abre sin señal y se instala como app con el botón de descarga del menú (celulares y tabletas) | `sw.js` + `js/pwa.js` |
 | **Antes / después** | Barra que se arrastra para comparar las fotos de las clientas | `js/extras.js` |
 | **Datos de entrega** | Nombre, barrio y dirección dentro del mensaje del pedido | `js/extras.js` + `js/cart.js` |
 | **Modo regalo** | Casilla, destinatario y dedicatoria, dentro del pedido | `js/extras.js` + `js/cart.js` |
@@ -512,10 +518,56 @@ también cambia eso. Después, subir la versión (regla 1).
 
 ---
 
+## 📲 Instalar la página como app
+
+En celulares y tabletas (**hasta 950px**) hay un botón con una flecha de
+descarga **al lado del carrito**. Sirve solo para eso: dejar Alma Botánica
+en la pantalla de inicio como una app, que además abre sin internet.
+
+**Por qué un botón y no el aviso de antes.** El aviso automático no lo
+controlaba la página: Chrome en Android decide cuándo se puede instalar
+(según si la persona ya visitó o pasó un rato), así que salía "de vez en
+cuando", y en iPhone no salía nunca porque Safari no deja que una página se
+ofrezca. Por decisión del 30/10/2026 el aviso se quitó del todo; instalar
+es siempre decisión de la persona.
+
+| Dónde | Qué hace el botón |
+|---|---|
+| **Android (Chrome, Samsung Internet)** con permiso del navegador | Abre la ventana de instalar del propio navegador, con un toque |
+| **iPhone y iPad** | Abre una ventanita con los pasos: Compartir → Agregar a inicio → Agregar |
+| **Android sin permiso todavía** (u otro navegador) | La ventanita con los pasos: menú ⋮ → Instalar aplicación |
+| **Ya abierta como app**, o sin JavaScript | El botón no sale |
+| **Más de 950px** (PC, TV) | El botón no sale |
+
+Cómo está hecho:
+
+- **`js/pwa.js`** guarda el permiso del navegador (`beforeinstallprompt`)
+  sin enseñar nada, y lo usa cuando se pulsa el botón. Si no lo hay, abre
+  `#instalarOverlay` y esconde los pasos que no tocan (`.inst-ios` o
+  `.inst-otro`). Con `appinstalled` esconde el botón.
+- **HTML:** `#instalarBtn` va antes de `#cartBtn` y usa la misma clase
+  `.cart-btn` para ser el mismo círculo; lleva `hidden` hasta que el
+  JavaScript lo enciende. `#instalarOverlay` está después de la
+  confirmación del carrito.
+- **CSS:** bloque "INSTALAR LA PÁGINA COMO APP" de `css/layout.css`
+  (`.install-btn`, `.inst-*`). La ventana está en "CAPAS CERRADAS" y en
+  `ABIERTAS` de `js/interactions.js`, como todas (regla 7).
+- **Analytics:** `pwa_instalar` (con la respuesta: `accepted` o
+  `dismissed`) y `pwa_instrucciones` (con `sistema`: `ios` u `otro`).
+- **No guarda nada en el navegador.** La clave del aviso viejo,
+  `botanica_instalar_no`, se borra sola de quien la tuviera.
+
+> **Si se añade algo al menú:** el sitio está justo. Hay que repasar de 320
+> a 960px (de 5 en 5, con las fuentes ya cargadas) que "Alma Botánica" no
+> baje a tres líneas ni el menú se desborde. Medir antes de que carguen
+> Marcellus y Poppins da resultados falsos.
+
+---
+
 ## 🏷️ Versión de la página
 
 En la portada, encima de la píldora de "100% Natural", hay un distintivo
-pequeño: **🌿 v1.4**. Sirve para saber de un vistazo qué versión está
+pequeño: **🌿 v1.5**. Sirve para saber de un vistazo qué versión está
 publicada, sin tener que mirar el repositorio.
 
 ### Dónde se cambia
@@ -523,8 +575,8 @@ publicada, sin tener que mirar el repositorio.
 **Un solo sitio.** En `index.html`, dentro de `.hero-content`:
 
 ```html
-<span class="version-pill" title="Versión publicada el 15 de octubre de 2026">
-  <span aria-hidden="true">🌿</span> v1.4
+<span class="version-pill" title="Versión publicada el 30 de octubre de 2026">
+  <span aria-hidden="true">🌿</span> v1.5
 </span>
 ```
 
@@ -548,7 +600,7 @@ historial de abajo cuenta qué trajo.
 
 | Cuánto sube | Cuándo |
 |---|---|
-| **v1.4 → v1.5** | Cualquier publicación: una función nueva, un arreglo, un texto, un precio |
+| **v1.5 → v1.6** | Cualquier publicación: una función nueva, un arreglo, un texto, un precio |
 | **v1.x → v2.0** | Solo un rediseño grande o un cambio de fondo en cómo funciona la página |
 
 ### Al subir la versión, acuérdate de
@@ -562,6 +614,7 @@ historial de abajo cuenta qué trajo.
 
 | Versión | Fecha | Qué trajo |
 |---|---|---|
+| **v1.5** | 30 oct 2026 | **Botón "Descargar la app" al lado del carrito**, solo en celulares y tabletas (hasta 950px). Donde el navegador deja instalar con un toque (Chrome o Samsung en Android) abre su ventana de instalar; donde no (iPhone siempre), una ventanita con los pasos: Compartir → Agregar a inicio en iPhone, menú ⋮ → Instalar aplicación en Android. No sale si la página ya se abrió como app. **Se quita el aviso automático** de abajo ("Tenla siempre a mano"), que salía solo cuando el navegador quería; con él se va `botanica_instalar_no` (fuera de la política de cookies, que cambia de fecha). Para que el botón quepa, el menú se ajusta: el botón Catálogo se esconde hasta 950px, "Ver productos" hasta 560px, y en celulares de 320 a 380px los círculos del menú bajan a 36px. Así "Alma Botánica" ya no se parte en dos o tres líneas en ningún ancho (antes pasaba entre 901 y 950px). |
 | **v1.4** | 15 oct 2026 | **Todo mensaje de WhatsApp que sale de la página empieza con "¡Hola Rosa! 🌿 Vengo de la página web de Alma Botánica."**, seguido de lo que eligió la persona, para que Rosa sepa que viene de la web y no de otro lado. Son los 28 enlaces del HTML (cada uno con su motivo: consulta, garantía, retracto, PQR…), el de `llms.txt` y los mensajes del botón flotante, la ficha, el carrito, el test y las reseñas. Vive en `js/wa.js`, que además pone el saludo a cualquier enlace a WhatsApp que no lo traiga. Ajustes del mismo día, tras una revisión independiente: planes B con el saludo por si `js/wa.js` no carga, el quitado de un "Hola Rosa" repetido ya no corta nombres como "Hola Rosa Pérez", y en Analytics el evento `whatsapp_enlace` manda el motivo y la página en vez de la URL entera. El total del carrito ya no dice "más o menos": ahora es "Entonces serían: $X, ¿verdad?". |
 | **v1.3** | 15 oct 2026 | **Página más corta y enfocada en los productos.** **Carrito:** los campos de "¿A dónde te lo llevamos?" y "Es un regalo" no salían si el carrito se abría desde "Ver carrito"; se borraban al cambiar una cantidad; y la casilla de regalo salía desmarcada aunque el pedido seguía llegando a Rosa como regalo. Ahora salen siempre y conservan lo escrito. **Textos:** sin promesas de efecto médico (minoxidil, "estudios clínicos demuestran", "crecimiento extremo"); los kits con un solo nombre, en singular y "por kit" en vez de "500 ml"; FAQ de kits y de envíos al día; en la portada, una garantía que existe (la legal) y fuera el "Cancela cuando quieras". **Legal:** la política de cookies declara todo lo que se guarda en el navegador, privacidad explica los datos de entrega y el nombre del catálogo, y ventas dice lo mismo que la FAQ (solo Cartagena). **Ventanas:** la foto de una ficha ya cerrada seguía encima de la página y dejaba muerta una franja del grid y del menú del celular; ahora ninguna capa cerrada se toca ni se enfoca, el foco entra en cada ventana y vuelve al cerrar, Escape cierra solo la de arriba y el scroll de fondo no se suelta mientras quede una abierta. "Ver producto" desde el carrito abre la presentación que está en el carrito. **Además:** el buscador encuentra sin tildes ("tonico"), el test lleva al principio del resultado, el botón de WhatsApp ya no dice "Hice el test" sin haberlo hecho, «Ver mapa» carga solo el mapa, los nombres largos ya no se cortan a media palabra en la portada del PDF, todo se puede usar con el teclado (saltar al contenido, banner de cookies entre lo primero del Tab, ampliar fotos de la ficha, comparadores con foco visible), la 404 funciona en cualquier dirección, los campos del celular no hacen zoom en iPhone, PDF regenerado con vigencia de octubre, Cambios/Garantía/PQR del pie llevan a las políticas de venta (y el título de la sección ya no queda bajo la cabecera), ids únicos en los comparadores, enlaces de Instagram sin rastreadores, el contador del carrito ya no muestra un "0" con el carrito vacío, el carrito cerrado no recibe el foco del tabulador, Escape o un clic fuera de "¿Agregar uno más?" ya no abren el carrito, el anuncio en video ya no se abre encima del banner de cookies, y el distintivo de versión ya no queda bajo el menú. |
 | **v1.2** | 18 sep 2026 | **El catálogo lleva el nombre de quien lo descarga**, en el archivo y en la portada del PDF. Además: la ficha de datos del mapa agrupaba mal (la etiqueta quedaba a 14px del grupo de arriba y a 18px de su propio dato, así que "Horarios" parecía pertenecer a la dirección); y los nombres de producto se salían del borde de la tarjeta en pantallas de 320 a 390px — "Acondicionadores" es una sola palabra y no cabía. |
@@ -671,7 +724,7 @@ se edita una, se edita la otra.
 Si se añade algo que use `localStorage`, `sessionStorage` o cookies, hay que
 sumarlo a la tabla de `cookies.html` (sección 2) y, si es un dato personal,
 explicarlo en `privacidad.html` (sección 2). Hoy son: `botanica_cart_v1`,
-`alma_cookies_consent_v1`, `botanica_entrega_v1`, `botanica_instalar_no`,
+`alma_cookies_consent_v1`, `botanica_entrega_v1`,
 `botanica_anuncio_visto`, `botanica_avisos_off` y la copia de `sw.js`.
 
 ### 6. El carrito se repinta entero, y su pie no se desplaza
@@ -693,6 +746,7 @@ camino, y hay que probarla a 320×568, 360×640 y 375×667.
 
 Todas las capas que se abren y cierran (ficha de producto, catálogo,
 visores de fotos, carrito, su confirmación, anuncio, menú del celular,
+pasos para instalar la app,
 avisos y banner de cookies) se esconden con `opacity:0` **y**
 `visibility:hidden`, con el bloque "CAPAS CERRADAS" al final de
 `css/layout.css`. Solo con `opacity` la foto de la ficha cerrada seguía

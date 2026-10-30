@@ -18,12 +18,12 @@
    Al cambiar la VERSION de aquí abajo se borran las copias viejas. Hay
    que subirla cuando se suba el ?v= del HTML. */
 
-const VERSION = 'alma-v20261016';
+const VERSION = 'alma-v20261030';
 const ESENCIALES = [
   '/',
   '/index.html',
-  '/css/reset.css?v=20261016',
-  '/css/layout.css?v=20261016',
+  '/css/reset.css?v=20261030',
+  '/css/layout.css?v=20261030',
   '/img/Img%20Logo/LOGO%20-%20ALMA%20BOTANICA.webp',
   '/favicon.ico',
   '/site.webmanifest'

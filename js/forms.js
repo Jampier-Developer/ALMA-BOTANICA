@@ -505,7 +505,7 @@
     if (_pdfLibCargando) return _pdfLibCargando;
     _pdfLibCargando = new Promise((ok, mal) => {
       const s = document.createElement('script');
-      s.src = 'js/vendor/pdf-lib.min.js?v=20261016';
+      s.src = 'js/vendor/pdf-lib.min.js?v=20261030';
       s.onload = () => window.PDFLib ? ok(window.PDFLib) : mal(new Error('sin PDFLib'));
       s.onerror = () => mal(new Error('no cargó'));
       document.head.appendChild(s);

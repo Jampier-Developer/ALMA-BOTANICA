@@ -35,8 +35,8 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="css/reset.css?v=20261016">
-<link rel="stylesheet" href="css/layout.css?v=20261016">
+<link rel="stylesheet" href="css/reset.css?v=20261030">
+<link rel="stylesheet" href="css/layout.css?v=20261030">
 
 <!-- Open Graph — vista previa al compartir en WhatsApp, Instagram y Facebook -->
 <meta property="og:type" content="website">
@@ -54,14 +54,14 @@
 <!-- WhatsApp: todo mensaje que sale de la página empieza con
      "¡Hola Rosa! 🌿 Vengo de la página web de Alma Botánica." (js/wa.js).
      Va antes que los demás scripts con defer. -->
-<script src="js/wa.js?v=20261016" defer></script>
+<script src="js/wa.js?v=20261030" defer></script>
 
 <!-- Consentimiento de cookies.
      IMPORTANTE: js/analytics.js y js/hotjar.js YA NO se enlazan aquí.
      Los inyecta js/cookies.js y solo después de que la persona acepte,
      como exige la Resolución 32.126 de 2022 de la SIC (consentimiento
      previo, expreso e informado). No volver a ponerlos en el <head>. -->
-<script src="js/cookies.js?v=20261016" defer></script>
+<script src="js/cookies.js?v=20261030" defer></script>
 
 <!-- Datos estructurados JSON-LD — le dice a Google que somos un negocio local con productos -->
 <script type="application/ld+json">
@@ -258,6 +258,11 @@
     </ul>
     <div class="nav-actions">
       <button class="btn btn-primary" id="catalogBtn">📩 Catálogo</button>
+      <!-- Instalar la página como app. Solo se ve hasta 950px y lo
+           enciende js/pwa.js (sin JavaScript, o ya instalada, no sale). -->
+      <button class="cart-btn install-btn" id="instalarBtn" aria-label="Descargar la app de Alma Botánica" title="Descargar la app" hidden>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+      </button>
       <button class="cart-btn" id="cartBtn" aria-label="Ver carrito">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
         <span class="cart-count" id="cartCount" hidden>0</span>
@@ -291,8 +296,8 @@
            Se sube en cada publicación a main. Es el único sitio donde se
            escribe el número: el README explica cuándo toca cada salto y
            el historial de lo que trajo cada versión. -->
-      <span class="version-pill" title="Versión publicada el 15 de octubre de 2026">
-        <span aria-hidden="true">🌿</span> v1.4
+      <span class="version-pill" title="Versión publicada el 30 de octubre de 2026">
+        <span aria-hidden="true">🌿</span> v1.5
       </span>
       <span class="badge-pill">🌿 100% Natural · Sin parabenos · Sin sulfatos</span>
       <h1 class="hero-title">
@@ -1203,6 +1208,36 @@
   </div>
 </div>
 
+<!-- CÓMO INSTALAR LA APP A MANO.
+     La abre el botón de descarga del menú cuando el navegador no deja
+     instalar con un toque (iPhone siempre). js/pwa.js esconde los pasos
+     que no tocan: .inst-ios en iPhone/iPad, .inst-otro en lo demás. -->
+<div class="inst-overlay" id="instalarOverlay" role="dialog" aria-modal="true" aria-labelledby="instalarTitle">
+  <div class="inst-box">
+    <div class="ccb-deco"></div>
+    <button class="inst-close" id="instalarClose" aria-label="Cerrar">✕</button>
+    <img class="inst-logo" src="img/Img%20Logo/LOGO%20-%20ALMA%20BOTANICA.webp" alt="" width="500" height="500" loading="lazy">
+    <h3 class="inst-title" id="instalarTitle">Descarga Alma Botánica</h3>
+    <p class="inst-msg">Tenla en tu pantalla de inicio como una app, y ábrela incluso sin internet.</p>
+    <ol class="inst-pasos inst-ios">
+      <li>Toca <strong>Compartir</strong>
+        <svg class="inst-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>
+        en la barra del navegador</li>
+      <li>Baja y toca <strong>Agregar a inicio</strong>
+        <svg class="inst-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></li>
+      <li>Toca <strong>Agregar</strong> y listo</li>
+    </ol>
+    <ol class="inst-pasos inst-otro">
+      <li>Toca el menú
+        <svg class="inst-ico" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+        del navegador, arriba a la derecha</li>
+      <li>Toca <strong>Instalar aplicación</strong> o <strong>Agregar a pantalla de inicio</strong></li>
+      <li>Confirma y listo</li>
+    </ol>
+    <button class="btn btn-primary inst-ok" id="instalarOk">Entendido</button>
+  </div>
+</div>
+
 <!-- TOAST (catálogo y otras notificaciones) -->
 <div id="toast" role="alert" aria-live="polite">
   <span id="toast-ico">❀</span>
@@ -1221,18 +1256,18 @@
   <div class="cat-bar" id="catBar"></div>
 </div>
 
-<script src="js/interactions.js?v=20261016" defer></script>
-<script src="js/cart.js?v=20261016" defer></script>
-<script src="js/forms.js?v=20261016" defer></script>
-<script src="js/quiz.js?v=20261016" defer></script>
-<script src="js/filtros.js?v=20261016" defer></script>
-<script src="js/whatsapp.js?v=20261016" defer></script>
+<script src="js/interactions.js?v=20261030" defer></script>
+<script src="js/cart.js?v=20261030" defer></script>
+<script src="js/forms.js?v=20261030" defer></script>
+<script src="js/quiz.js?v=20261030" defer></script>
+<script src="js/filtros.js?v=20261030" defer></script>
+<script src="js/whatsapp.js?v=20261030" defer></script>
 <!-- Los pedidos recientes: pedidos.js son los datos, social.js el aviso -->
-<script src="js/pedidos.js?v=20261016" defer></script>
-<script src="js/social.js?v=20261016" defer></script>
-<script src="js/extras.js?v=20261016" defer></script>
-<script src="js/resenas-datos.js?v=20261016" defer></script>
-<script src="js/resenas.js?v=20261016" defer></script>
-<script src="js/pwa.js?v=20261016" defer></script>
+<script src="js/pedidos.js?v=20261030" defer></script>
+<script src="js/social.js?v=20261030" defer></script>
+<script src="js/extras.js?v=20261030" defer></script>
+<script src="js/resenas-datos.js?v=20261030" defer></script>
+<script src="js/resenas.js?v=20261030" defer></script>
+<script src="js/pwa.js?v=20261030" defer></script>
 </body>
 </html>

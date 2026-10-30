@@ -1699,38 +1699,94 @@ body.ck-abierto .ps-aviso{bottom:9.5rem}
 }
 
 /* ═══════════════════════════════════════════════════
-   AVISO PARA INSTALAR LA PÁGINA COMO APP
+   INSTALAR LA PÁGINA COMO APP
    ═══════════════════════════════════════════════════ */
-.pwa-aviso{
-  position:fixed;right:1.2rem;bottom:1.5rem;z-index:1000;
-  display:grid;grid-template-columns:auto 1fr;gap:.85rem;
-  align-items:center;
-  background:var(--white);border:1px solid var(--border-gold);
-  border-radius:var(--radius-md);padding:1rem;
-  box-shadow:var(--shadow-lg);max-width:340px;
-  opacity:0;transform:translateY(16px);pointer-events:none;
-  transition:opacity .4s var(--ease),transform .4s var(--ease);
+/* Botón de descarga del menú: el mismo círculo que el carrito
+   (.cart-btn). Solo en celulares y tabletas, hasta 950px. Lleva
+   [hidden] hasta que js/pwa.js lo enciende; como .cart-btn es flex,
+   hay que decir que [hidden] gana. */
+.install-btn[hidden]{display:none}
+@media(min-width:951px){ .install-btn{display:none} }
+/* Entre 768 y 950px se ven los enlaces del menú y el botón ocupa
+   sitio: sin esto "Alma Botánica · por Rosa Pérez" se partía en tres
+   líneas. El botón de Catálogo se esconde hasta 950px por lo mismo
+   que ya se escondía hasta 900 (está en el hero y en el cierre). */
+@media(min-width:768px) and (max-width:950px){
+  .nav-actions{gap:.5rem}
+  .nav-actions #catalogBtn{display:none}
 }
-.pwa-aviso.vis{opacity:1;transform:translateY(0);pointer-events:all}
-.pwa-logo{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--border-gold)}
-.pwa-t{font-family:var(--font-d);font-size:1rem;color:var(--text);margin-bottom:.15rem}
-.pwa-d{font-size:.78rem;color:var(--text-m);line-height:1.4}
-.pwa-btns{grid-column:1/-1;display:flex;gap:.5rem;margin-top:.3rem}
-.pwa-si{
-  flex:1;background:linear-gradient(135deg,var(--bronze),var(--bronze-deep));color:var(--white);
-  border-radius:var(--radius-full);padding:.5rem 1rem;
-  font-size:.76rem;font-weight:600;letter-spacing:.06em;
+@media(min-width:768px) and (max-width:830px){
+  .nav-links{gap:.7rem}
+  .nav-links a{letter-spacing:.1em}
 }
-.pwa-no{
-  padding:.5rem .9rem;color:var(--text-m);
-  font-family:var(--font-m);font-size:.62rem;
-  letter-spacing:.1em;text-transform:uppercase;font-weight:600;
+/* Entre 501 y 560px vuelve "Ver productos" al menú y, con el botón de
+   descarga, el nombre bajaba a tres líneas. Se esconde hasta 560px
+   (hasta 500 ya lo estaba); el mismo botón está en el hero. */
+@media(max-width:560px){
+  .nav-actions .btn-primary{display:none}
 }
-@media(max-width:600px){
-  .pwa-aviso{left:.7rem;right:.7rem;max-width:none;bottom:1rem}
+/* Gama baja (320–380px): tres círculos en el menú no dejaban sitio
+   y "Alma Botánica" bajaba a dos líneas. Círculos de 36px y menos aire. */
+@media(max-width:380px){
+  .nav-inner{gap:.5rem}
+  .nav-logo{gap:8px}
+  .nav-actions{gap:.35rem}
+  .cart-btn{width:36px;height:36px}
+  .hamburger{width:36px;height:36px;padding:.4rem}
 }
-body.ck-abierto .pwa-aviso{bottom:9.5rem}
-@media(max-width:600px){ body.ck-abierto .pwa-aviso{bottom:13rem} }
+
+/* Ventana con los pasos para instalar a mano (iPhone y navegadores
+   que no dejan instalar con un toque). Mismo estilo que la
+   confirmación del carrito. */
+.inst-overlay{
+  position:fixed;inset:0;z-index:800;
+  display:flex;align-items:center;justify-content:center;padding:1.25rem;
+  background:rgba(38,16,26,.52);
+  backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);
+  opacity:0;pointer-events:none;
+  transition:opacity .22s var(--ease);
+}
+.inst-overlay.open{opacity:1;pointer-events:all}
+.inst-box{
+  background:#fffaf9;border-radius:var(--radius-lg);
+  padding:2.2rem 1.7rem 1.7rem;
+  max-width:360px;width:100%;max-height:calc(100vh - 2.5rem);overflow-x:hidden;overflow-y:auto;
+  box-shadow:0 28px 72px rgba(38,16,26,.26),0 4px 24px rgba(139,90,60,.13);
+  border:1px solid var(--border-sage);
+  transform:scale(.86) translateY(22px);
+  transition:transform .32s var(--ease);
+  text-align:center;position:relative;
+}
+.inst-overlay.open .inst-box{transform:scale(1) translateY(0)}
+.inst-close{
+  position:absolute;top:.75rem;right:.75rem;width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--bg-sage);color:var(--text-m);border:1px solid var(--border-sage);
+  font-size:.85rem;cursor:pointer;transition:background var(--dur-f),color var(--dur-f);
+}
+.inst-close:hover{background:var(--sage-pale);color:var(--bronze)}
+.inst-logo{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--border-gold);margin:0 auto .7rem;display:block}
+.inst-title{font-family:var(--font-d);font-size:1.38rem;color:var(--text);font-weight:600;line-height:1.2}
+.inst-msg{font-size:.86rem;color:var(--text-m);line-height:1.56;margin-top:.35rem}
+/* Los <li> sin flex a propósito (ver legal.css): el número va con ::before */
+.inst-pasos{list-style:none;counter-reset:paso;text-align:left;margin:1.2rem 0 1.4rem;display:grid;gap:.75rem}
+.inst-pasos[hidden]{display:none}
+.inst-pasos li{counter-increment:paso;position:relative;padding-left:2.3rem;font-size:.86rem;color:var(--text);line-height:1.5;min-height:1.7rem}
+.inst-pasos li::before{
+  content:counter(paso);position:absolute;left:0;top:-.05rem;width:1.7rem;height:1.7rem;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--bronze-light),var(--bronze) 55%,var(--bronze-deep));color:#fff;
+  font-family:var(--font-m);font-size:.72rem;font-weight:600;
+}
+.inst-pasos strong{color:var(--bronze);font-weight:600}
+.inst-ico{display:inline-block;vertical-align:-3px;color:var(--bronze);margin:0 .1rem}
+.inst-ok{width:100%;padding:.78rem 1rem;font-size:.63rem;letter-spacing:.14em}
+@media(max-width:380px){
+  .inst-overlay{padding:.85rem}
+  .inst-box{padding:2rem 1.2rem 1.4rem}
+  .inst-title{font-size:1.22rem}
+  .inst-pasos li{font-size:.83rem}
+}
 
 /* ═══════════════════════════════════════════════════
    RESEÑAS
@@ -1814,8 +1870,8 @@ body.ck-abierto .pwa-aviso{bottom:9.5rem}
 .cat-wrap.vis{visibility:visible;transition:transform .4s var(--ease),opacity .32s var(--ease),visibility 0s}
 .ps-aviso{visibility:hidden;transition:opacity .45s var(--ease),transform .45s var(--ease),visibility 0s linear .45s}
 .ps-aviso.vis{visibility:visible;transition:opacity .45s var(--ease),transform .45s var(--ease),visibility 0s}
-.pwa-aviso{visibility:hidden;transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s linear .4s}
-.pwa-aviso.vis{visibility:visible;transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s}
+.inst-overlay{visibility:hidden;transition:opacity .22s var(--ease),visibility 0s linear .22s}
+.inst-overlay.open{visibility:visible;transition:opacity .22s var(--ease),visibility 0s}
 /* El aviso oscuro de abajo es solo un mensaje: nunca debe tapar clics */
 #toast{pointer-events:none}
 @media (prefers-reduced-motion:reduce){
