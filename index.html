@@ -35,8 +35,16 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="css/reset.css?v=20261030">
-<link rel="stylesheet" href="css/layout.css?v=20261030">
+<link rel="stylesheet" href="css/reset.css?v=20261031">
+<link rel="stylesheet" href="css/layout.css?v=20261031">
+
+<!-- HALLOWEEN 2026 — tema de temporada (entrada del fantasma + decoración).
+     Se enciende y se apaga solo por fecha: del 24 de octubre al 2 de
+     noviembre de 2026. Va SIN defer y justo aquí a propósito: tiene que
+     poner la noche antes del primer pintado para que no se vea la página
+     un instante antes del fantasma. Para quitarlo: README, "Halloween 2026". -->
+<link rel="stylesheet" href="css/halloween.css?v=20261031">
+<script src="js/halloween.js?v=20261031" data-intro></script>
 
 <!-- Open Graph — vista previa al compartir en WhatsApp, Instagram y Facebook -->
 <meta property="og:type" content="website">
@@ -54,14 +62,14 @@
 <!-- WhatsApp: todo mensaje que sale de la página empieza con
      "¡Hola Rosa! 🌿 Vengo de la página web de Alma Botánica." (js/wa.js).
      Va antes que los demás scripts con defer. -->
-<script src="js/wa.js?v=20261030" defer></script>
+<script src="js/wa.js?v=20261031" defer></script>
 
 <!-- Consentimiento de cookies.
      IMPORTANTE: js/analytics.js y js/hotjar.js YA NO se enlazan aquí.
      Los inyecta js/cookies.js y solo después de que la persona acepte,
      como exige la Resolución 32.126 de 2022 de la SIC (consentimiento
      previo, expreso e informado). No volver a ponerlos en el <head>. -->
-<script src="js/cookies.js?v=20261030" defer></script>
+<script src="js/cookies.js?v=20261031" defer></script>
 
 <!-- Datos estructurados JSON-LD — le dice a Google que somos un negocio local con productos -->
 <script type="application/ld+json">
@@ -297,11 +305,11 @@
            escribe el número: el README explica cuándo toca cada salto y
            el historial de lo que trajo cada versión. -->
       <span class="version-pill" title="Versión publicada el 30 de octubre de 2026">
-        <span aria-hidden="true">🌿</span> v1.5
+        <span aria-hidden="true">🌿</span> v1.6
       </span>
       <span class="badge-pill">🌿 100% Natural · Sin parabenos · Sin sulfatos</span>
       <h1 class="hero-title">
-        Descubre el <em>secreto<br class="hero-title-br">botánico</em><br>
+        Descubre el <em>secreto <br class="hero-title-br">botánico</em><br>
         de un cabello sano
       </h1>
       <p class="hero-lead">
@@ -1110,52 +1118,6 @@
   </div>
 </div>
 
-<!-- ANUNCIO EN VIDEO.
-     Se abre una vez por visita y solo cuando ya no hay banner de cookies
-     en pantalla: mientras se pide el consentimiento no puede haber nada
-     encima. Toda la lógica está en js/interactions.js. -->
-<div id="annOverlay" class="ann-overlay" role="dialog" aria-modal="true" aria-label="Anuncio de Alma Botánica">
-  <div class="ann-box">
-    <div class="ann-accent"></div>
-    <button class="ann-close" id="annClose" aria-label="Cerrar anuncio">✕</button>
-
-    <div class="ann-header">
-      <img src="img/Img%20Logo/LOGO%20-%20ALMA%20BOTANICA.webp" class="ann-logo" alt="" width="500" height="500">
-      <div class="ann-header-text">
-        <span class="ann-brand">Alma Botánica</span>
-        <span class="ann-kicker">🌿 Por Rosa Pérez</span>
-      </div>
-    </div>
-
-    <div class="ann-video-wrap">
-      <!-- Sin poster a propósito: el logo es cuadrado y en un hueco 9:16 se
-           recorta mal. El fondo oscuro de .ann-video-wrap se ve mejor, y
-           además el anuncio no se abre hasta que el video está listo. -->
-      <video id="annVideo" muted playsinline preload="metadata" width="576" height="1024">
-        <source src="video/anuncio-alma-botanica.mp4" type="video/mp4">
-      </video>
-
-      <!-- Los navegadores solo dejan arrancar un video solo si va en
-           silencio, así que el sonido lo activa la persona con un toque. -->
-      <div class="ann-unmute" id="annUnmute" role="button" tabindex="0" aria-label="Toca para activar el sonido">
-        <div class="ann-unmute-icon">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-        </div>
-        <span class="ann-unmute-txt">Toca para escuchar</span>
-      </div>
-
-      <button class="ann-sound" id="annSound" aria-label="Activar o silenciar el sonido" style="display:none"></button>
-    </div>
-
-    <div class="ann-footer">
-      <p class="ann-msg">Mira lo que nuestros productos hacen por ti 🌿</p>
-      <a class="ann-cta" href="#productos" id="annCta">Ver los productos</a>
-      <div class="ann-timer-wrap"><div class="ann-timer-bar" id="annTimerBar"></div></div>
-      <p class="ann-timer-label" id="annTimerLabel">Se cierra solo al terminar</p>
-    </div>
-  </div>
-</div>
-
 <!-- LIGHTBOX -->
 <div class="lb-overlay" id="lbOverlay">
   <button class="lb-close" id="lbClose" aria-label="Cerrar imagen">✕</button>
@@ -1256,18 +1218,18 @@
   <div class="cat-bar" id="catBar"></div>
 </div>
 
-<script src="js/interactions.js?v=20261030" defer></script>
-<script src="js/cart.js?v=20261030" defer></script>
-<script src="js/forms.js?v=20261030" defer></script>
-<script src="js/quiz.js?v=20261030" defer></script>
-<script src="js/filtros.js?v=20261030" defer></script>
-<script src="js/whatsapp.js?v=20261030" defer></script>
+<script src="js/interactions.js?v=20261031" defer></script>
+<script src="js/cart.js?v=20261031" defer></script>
+<script src="js/forms.js?v=20261031" defer></script>
+<script src="js/quiz.js?v=20261031" defer></script>
+<script src="js/filtros.js?v=20261031" defer></script>
+<script src="js/whatsapp.js?v=20261031" defer></script>
 <!-- Los pedidos recientes: pedidos.js son los datos, social.js el aviso -->
-<script src="js/pedidos.js?v=20261030" defer></script>
-<script src="js/social.js?v=20261030" defer></script>
-<script src="js/extras.js?v=20261030" defer></script>
-<script src="js/resenas-datos.js?v=20261030" defer></script>
-<script src="js/resenas.js?v=20261030" defer></script>
-<script src="js/pwa.js?v=20261030" defer></script>
+<script src="js/pedidos.js?v=20261031" defer></script>
+<script src="js/social.js?v=20261031" defer></script>
+<script src="js/extras.js?v=20261031" defer></script>
+<script src="js/resenas-datos.js?v=20261031" defer></script>
+<script src="js/resenas.js?v=20261031" defer></script>
+<script src="js/pwa.js?v=20261031" defer></script>
 </body>
 </html>

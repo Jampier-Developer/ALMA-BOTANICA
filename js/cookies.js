@@ -50,7 +50,7 @@
      El ?v= tiene que coincidir con el que llevan los <link> y <script>
      del HTML: js/ se guarda en caché para siempre y la versión es lo
      único que hace que el navegador vuelva a pedir el archivo. */
-  var VERSION = '20261030';
+  var VERSION = '20261031';
   var SCRIPT_ANALYTICS = '/js/analytics.js?v=' + VERSION;
   var SCRIPT_CONTENTSQUARE = '/js/hotjar.js?v=' + VERSION;
 
@@ -404,16 +404,16 @@
     avisarViaLibre();
   }
 
-  /* Aviso de que ya no hay banner tapando la pantalla.
-     Lo escucha js/interactions.js para abrir el anuncio en video: mientras
-     se pide el consentimiento no puede haber nada encima, porque la norma
-     exige que la persona pueda decidir sin obstáculos. */
+  /* Aviso de que ya no hay banner tapando la pantalla. Lo escucha
+     js/social.js para el aviso de pedidos recientes: mientras se pide el
+     consentimiento no puede haber nada encima, porque la norma exige que
+     la persona pueda decidir sin obstáculos. */
   function avisarViaLibre() {
     try {
       document.dispatchEvent(new CustomEvent('alma:cookies-resueltas'));
     } catch (_) {
-      /* Navegadores muy antiguos sin CustomEvent: el anuncio se abrirá
-         igualmente por el plazo de respaldo que tiene interactions.js. */
+      /* Navegadores muy antiguos sin CustomEvent: quien escucha tiene su
+         propio plazo de respaldo. */
     }
   }
 
@@ -466,6 +466,19 @@
     }
   }
 
+  /* ── Una entrada a pantalla completa delante (html.intro-activa) ──
+     Hoy es el fantasma de Halloween (js/halloween.js). Mientras se ve, el
+     banner espera: la norma pide que se pueda decidir sin nada encima, y
+     tampoco tendría sentido ponerlo debajo. Sale cuando llega
+     'alma:intro-terminada', o a los 12 s pase lo que pase. */
+  function cuandoAcabeLaIntro(fn) {
+    if (!document.documentElement.classList.contains('intro-activa')) { fn(); return; }
+    var hecho = false;
+    var seguir = function () { if (!hecho) { hecho = true; fn(); } };
+    document.addEventListener('alma:intro-terminada', seguir, { once: true });
+    setTimeout(seguir, 12000);
+  }
+
   /* ── Arranque ────────────────────────────────────────────────── */
   function iniciar() {
     escribirAno();
@@ -476,7 +489,7 @@
     if (decision === ACEPTADO) {
       cargarMedicion();             // ya había aceptado: se respeta
     } else if (decision !== RECHAZADO) {
-      mostrarBanner();              // sin decisión previa: se pregunta
+      cuandoAcabeLaIntro(mostrarBanner);   // sin decisión previa: se pregunta
     }
     /* Si es RECHAZADO no se hace nada: ni banner ni scripts. */
   }

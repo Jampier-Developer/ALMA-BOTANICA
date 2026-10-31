@@ -16,12 +16,19 @@
 
 > **Para quien retome esto más adelante (persona o sesión nueva): empieza por aquí.**
 
-**Última sesión de trabajo:** 30 de octubre de 2026 — **v1.5**: botón
-**"Descargar la app"** al lado del carrito, solo en celulares y tabletas
-(hasta 950px), y fuera el aviso automático de instalar (ver "Instalar la
-página como app"). **Lo siguiente que se va a hablar:** un diseño de
-Halloween para la página.
-**Versión publicada al cerrar:** v1.5, en vivo desde el 30 de octubre de 2026 (ver el historial en "Versión de la página")
+**Última sesión de trabajo:** 30 de octubre de 2026 — **v1.6: Halloween.**
+Entrada "Noche de niebla" con el fantasmita en lugar del anuncio en video
+(que se quitó del todo; queda su rastro en "El anuncio en video que hubo"),
+decoración en la portada, telarañas y arañas en todas las páginas y la 404
+con fantasma. **Se apaga solo** al terminar el lunes festivo **2 de
+noviembre de 2026** (hora Colombia). Ver "Halloween 2026".
+**Pendiente justo después:** quitar el código de Halloween del repositorio
+(los pasos están en "Halloween 2026" → "Cómo quitarlo"). Aunque nadie lo
+quite, a partir del 3 de noviembre no se ve.
+**Antes, ese mismo día (v1.5):** botón **"Descargar la app"** al lado del
+carrito, solo en celulares y tabletas (hasta 950px), y fuera el aviso
+automático de instalar (ver "Instalar la página como app").
+**Versión publicada al cerrar:** v1.6, en vivo desde el 30 de octubre de 2026 (ver el historial en "Versión de la página")
 
 **Sesión anterior (14 y 15 de octubre de 2026, v1.3 y v1.4):** revisión completa del sitio; página más corta; arreglo de
 los fallos del carrito; textos de productos, kits, preguntas frecuentes y
@@ -45,6 +52,7 @@ cliente (ver "WhatsApp: todo mensaje dice que viene de la página").
 | **Políticas** | La de cookies declara todo lo que se guarda en el navegador; envíos, FAQ y PDF dicen lo mismo (solo Cartagena) |
 | **Catálogo en PDF** | 16 páginas, 5,7 MB, regenerado con los textos nuevos y vigencia de octubre de 2026 |
 | **WhatsApp** | Los 28 enlaces del HTML, el de `llms.txt` y los 5 mensajes que arma el JavaScript (botón flotante, ficha, carrito, test y reseñas) empiezan con el saludo "Vengo de la página web"; probado en las 7 páginas, también sin JavaScript |
+| **Halloween** | Entrada del fantasma al entrar y al recargar (no al volver desde otra página del sitio), decoración, telarañas y arañas en las 7 páginas, 404 con fantasma. Se apaga solo el 2 de noviembre. Probado en Chromium y WebKit, de 320 a 1600px, con movimiento reducido y con fechas simuladas antes, durante y después |
 | **Instalar como app** | Botón de descarga junto al carrito hasta 950px: instala con un toque donde el navegador lo deja y, si no (iPhone), enseña los pasos. Probado de 320 a 960px cada 5px, en Chromium y en WebKit (iPhone) |
 | **Ventanas y teclado** | Ninguna ventana cerrada se toca ni se enfoca; el foco entra y vuelve; Escape cierra solo la de arriba; todo se puede usar sin ratón |
 | **Rendimiento** | `width`/`height` en las imágenes (CLS), caché de un año versionada con `?v=` |
@@ -93,6 +101,8 @@ Ninguna pendiente. Si surgen nuevas, este es el sitio para anotarlas.
 - [Qué puede hacer la página](#-qué-puede-hacer-la-página)
 - [WhatsApp: todo mensaje dice que viene de la página](#-whatsapp-todo-mensaje-dice-que-viene-de-la-página)
 - [Instalar la página como app](#-instalar-la-página-como-app)
+- [Halloween 2026](#-halloween-2026)
+- [El anuncio en video que hubo](#-el-anuncio-en-video-que-hubo-sep--oct-2026)
 - [Características del sitio](#-características-del-sitio)
 - [Páginas legales](#-páginas-legales)
 - [Cómo funciona el banner de cookies](#-cómo-funciona-el-banner-de-cookies)
@@ -241,8 +251,9 @@ Por eso el sitio funciona así:
 2. **Hasta que no elija, no se carga la medición ni el mapa**: ni Google Analytics, ni ContentSquare, ni el mapa de Google. El botón «Ver mapa» de la sección de ubicación carga **solo el mapa**, como un sí puntual, sin guardar ninguna decisión ni activar la medición.
 3. Si acepta, se activan en ese momento. Si rechaza, no se activa nada y el banner no vuelve a aparecer.
 4. La decisión se guarda en su propio navegador y puede cambiarla cuando quiera con el enlace **"Configuración de cookies"** que está en el pie de todas las páginas.
+5. Si hay una entrada a pantalla completa delante (hoy, el fantasma de Halloween), el banner **espera a que termine**: `js/cookies.js` mira `html.intro-activa` y sale al recibir `alma:intro-terminada` (o a los 12 s, pase lo que pase). Nunca hay nada encima del banner mientras se pide el consentimiento.
 
-Lo que el propio sitio guarda en el navegador para que funcionen el carrito, los datos de entrega, el video y el modo sin internet **no** pasa por el banner: se queda en el dispositivo y está declarado, uno por uno, en la tabla de `cookies.html`.
+Lo que el propio sitio guarda en el navegador para que funcionen el carrito, los datos de entrega, el aviso de pedidos recientes y el modo sin internet **no** pasa por el banner: se queda en el dispositivo y está declarado, uno por uno, en la tabla de `cookies.html`.
 
 Todo eso vive en `js/cookies.js`. **Importante para quien edite el sitio:** `js/analytics.js` y `js/hotjar.js` ya no se enlazan en el `<head>`. Si alguien los vuelve a poner ahí, el sitio deja de cumplir la norma.
 
@@ -352,13 +363,16 @@ ALMA-BOTANICA/
 │   ├── reset.css           # Variables CSS globales y reset base
 │   ├── layout.css          # Estilos de index.html
 │   ├── legal.css           # Estilos de las 4 páginas legales y la 404
+│   ├── halloween.css       # Tema de Halloween 2026 (se apaga solo el 2/11)
 │   └── catalogo.css        # Estilos exclusivos de catalogo.html
 │
 ├── js/
 │   ├── forms.js            # Array PRODUCTS[], modales. Lo comparte en
 │   │                       # window.ALMA_PRODUCTS para el test y los filtros
 │   ├── cart.js             # Carrito, localStorage y el mensaje del pedido
-│   ├── interactions.js     # Nav, FAQ, carruseles, lightbox y el anuncio
+│   ├── interactions.js     # Nav, FAQ, carruseles, lightbox y almaCapas
+│   ├── halloween.js        # Tema de Halloween 2026: fantasma, decoración y
+│   │                       # telarañas (se apaga solo el 2 de noviembre)
 │   ├── cookies.js          # Banner de consentimiento; inyecta analytics y
 │   │                       # hotjar SOLO si la persona acepta
 │   ├── quiz.js             # El test "¿cuál es para mí?"
@@ -379,9 +393,6 @@ ALMA-BOTANICA/
 │       ├── pdf-lib.min.js  # Escribe el nombre en el PDF (lo pide forms.js
 │       │                   # solo al descargar el catálogo)
 │       └── LEEME.md
-│
-├── video/
-│   └── anuncio-alma-botanica.mp4   # El del modal de bienvenida (1,5 MB)
 │
 ├── tools/
 │   └── catalogo-pdf/       # Genera el PDF desde los datos del sitio.
@@ -450,7 +461,7 @@ Además del catálogo, el carrito y el pedido por WhatsApp de siempre:
 | **Antes / después** | Barra que se arrastra para comparar las fotos de las clientas | `js/extras.js` |
 | **Datos de entrega** | Nombre, barrio y dirección dentro del mensaje del pedido | `js/extras.js` + `js/cart.js` |
 | **Modo regalo** | Casilla, destinatario y dedicatoria, dentro del pedido | `js/extras.js` + `js/cart.js` |
-| **Anuncio en video** | Se abre una vez por visita y se cierra al acabar el video | `js/interactions.js` |
+| **Halloween 2026** | Entrada del fantasma, decoración y telarañas en todas las páginas, hasta el 2 de noviembre | `js/halloween.js` + `css/halloween.css` |
 
 > **Los pedidos recientes y las reseñas traen contenido de ejemplo.** No se
 > le muestra a nadie: solo aparece abriendo la página con `?demo=1`. Cuando
@@ -564,10 +575,111 @@ Cómo está hecho:
 
 ---
 
+## 🎃 Halloween 2026
+
+Tema de temporada pedido el 30 de octubre de 2026. **Se enciende y se
+apaga solo por fecha**, aunque nadie toque el código: del 24 de octubre al
+lunes festivo **2 de noviembre de 2026** a medianoche (hora Colombia).
+Fuera de esas fechas `js/halloween.js` no hace nada y `css/halloween.css`
+no pinta nada (todo cuelga de `html.halloween`).
+
+| Qué | Dónde | Cómo |
+|---|---|---|
+| **Entrada "Noche de niebla"** | Solo la portada (su `<script>` lleva `data-intro`) | Noche, luna dorada, estrellas, niebla, murciélagos y calabazas. El fantasmita (con un brote de romero en la cabeza) sube, saluda, dice "¡Buuu!" y aparece "¡Feliz Halloween! de parte de Rosa · Alma Botánica". Unos 4,7 s; luego se "te viene encima" y deja ver la página |
+| **Cuándo sale** | — | Al entrar desde fuera (Google, Instagram, WhatsApp…) y **al recargar**. **No** sale al volver desde otra página del sitio ni con el botón Atrás (se mira el tipo de carga y el `referrer`). No guarda nada en el navegador |
+| **Saltarla** | — | Botón "Saltar", tocar fuera del fantasma (pasado el primer medio segundo) o Escape |
+| **Tocar al fantasma** | — | Se asusta: ojos ">  <", tiembla y dice "¡Ay! Me asustaste tú a mí", "¡Jijiji, cosquillas!"… Cada toque alarga un poco la entrada (tope: 10 s) |
+| **Decoración de la portada** | `index.html` | Píldora "🎃 Edición Halloween", luna detrás de la foto de Rosa, murciélagos en el hero, calabaza / murciélago / fantasma en vez de las florecitas, 🎃 en vez de ❀ en los encabezados, barra de progreso naranja, dos fantasmitas casi transparentes flotando (se desvanecen sobre el pie oscuro), uno que se asoma detrás del botón de WhatsApp y saludo en el pie |
+| **Telarañas y arañas** | Las 7 páginas | Una telaraña por sección, en esquinas que se alternan, y arañas que suben y bajan de su hilo. En la portada, también en 5 tarjetas de producto, la foto de Rosa, la del testimonio y las tarjetas de las clientas. En políticas y catálogo, 3 telarañas y 1 araña. Se ponen con `tela()` y `arana()` |
+| **404** | `404.html` | "¡Buuu! Un fantasma se llevó esta página", con el fantasmita flotando (también se asusta si lo tocas) |
+| **Banner de cookies** | `js/cookies.js` | Espera a que acabe la entrada (ver "Cómo funciona el banner de cookies", punto 5). Lo mismo el aviso de pedidos recientes (`js/social.js`) |
+| **Movimiento reducido** | — | Quien lo pidió en su teléfono ve la escena quieta, más corta (2,6 s), sin fantasmas flotando ni murciélagos; las arañas, quietas |
+
+**Para verlo fuera de fechas** (pruebas, o el año que viene): `?halloween=1`
+al final de la dirección.
+
+**Detalles técnicos que importan:**
+
+- `js/halloween.js` va **sin `defer`** en el `<head>`: pone la noche
+  (`html.hw-tapa`) antes del primer pintado para que no se vea la página un
+  instante antes del fantasma. La tapa se desvanece sola a los 5 s si algo
+  fallara: la página nunca se queda escondida.
+- La entrada es una capa más de `window.almaCapas` (clase genérica
+  `intro-capa` en `ABIERTAS` de `js/interactions.js`): el foco va a
+  "Saltar" y vuelve al terminar.
+- Los colores nuevos son solo la noche y la calabaza; la luna, las velas y
+  los textos usan el dorado y el bronce de la marca. Nada de rosa.
+- Las fechas están en dos constantes al principio de `js/halloween.js`
+  (`INICIO` y `FIN`).
+
+### Cómo quitarlo (después del 2 de noviembre)
+
+Aunque no se quite, ya no se ve. Para dejar el código limpio (regla de
+"código muerto" del proyecto):
+
+1. Borrar `js/halloween.js` y `css/halloween.css`.
+2. Quitar de las 7 páginas el `<link>` de `halloween.css` y el `<script>`
+   de `halloween.js` (con su comentario "HALLOWEEN 2026"): `index.html`,
+   `404.html`, `catalogo.html` y las 4 políticas.
+3. **Se pueden dejar** (no son de Halloween, sirven para cualquier entrada
+   futura): `cuandoAcabeLaIntro()` de `js/cookies.js`, la espera de
+   `js/social.js` y `.intro-capa.open` en `ABIERTAS` de
+   `js/interactions.js`. Si no se piensa volver a usar una entrada, se
+   pueden quitar también.
+4. Subir la versión (`?v=`, `VERSION` de `js/cookies.js` y de `sw.js`, y
+   la píldora).
+
+**Para repetirlo el año que viene:** recuperar los dos archivos desde el
+historial de git (`git log -- js/halloween.js` da el último commit en que
+existían; `git checkout <ese commit>^ -- js/halloween.js css/halloween.css`),
+cambiar `INICIO` y `FIN`, y volver a poner los enlaces del paso 2.
+
+---
+
+## 📼 El anuncio en video que hubo (sep – oct 2026)
+
+Del 18 de septiembre (v1.0) al 30 de octubre de 2026 (v1.5), la portada
+abría al entrar un **anuncio en video**: una tarjeta encima de la página con
+el logo, el video vertical `video/anuncio-alma-botanica.mp4` (1,5 MB, 9:16),
+el mensaje "Mira lo que nuestros productos hacen por ti 🌿", el botón "Ver
+los productos" y una barra que bajaba al ritmo del video. **Se quitó del
+todo en la v1.6** para dejar sitio a la entrada de Halloween. Queda escrito
+aquí por si se quiere volver a usar.
+
+**Cómo funcionaba:**
+
+- Salía **una vez por visita**: guardaba `botanica_anuncio_visto` en
+  `sessionStorage`, así que recargar no lo repetía y volver otro día sí.
+- **Esperaba al banner de cookies** (al aviso `alma:cookies-resueltas`): no
+  podía haber nada encima mientras se pedía el consentimiento.
+- Arrancaba **en silencio** (los navegadores no dejan arrancar con sonido) y
+  el sonido lo activaba la persona con "Toca para escuchar".
+- Solo se abría si el video estaba listo; si no cargaba en 5 s, no salía, y
+  tenía un tope absoluto de 90 s.
+
+**Dónde estaba:** el bloque `#annOverlay` de `index.html`, el bloque
+"ANUNCIO EN VIDEO" de `js/interactions.js` y el de `css/layout.css`
+(clases `.ann-*`), la regla `/video/*` de `_headers`, la excepción de
+`/video/` en `sw.js` y la fila `botanica_anuncio_visto` de `cookies.html`.
+
+**Para recuperarlo:** todo está en el commit `f96dd2a` (la v1.5, el último
+con anuncio):
+
+```bash
+git show f96dd2a:index.html          # ver el bloque #annOverlay
+git checkout f96dd2a -- video/anuncio-alma-botanica.mp4   # el video
+```
+
+y volver a poner los bloques de `index.html`, `js/interactions.js` y
+`css/layout.css` de esa versión, la regla de `_headers`, la excepción de
+`sw.js` y la fila de la política de cookies.
+
+---
+
 ## 🏷️ Versión de la página
 
 En la portada, encima de la píldora de "100% Natural", hay un distintivo
-pequeño: **🌿 v1.5**. Sirve para saber de un vistazo qué versión está
+pequeño: **🌿 v1.6**. Sirve para saber de un vistazo qué versión está
 publicada, sin tener que mirar el repositorio.
 
 ### Dónde se cambia
@@ -576,7 +688,7 @@ publicada, sin tener que mirar el repositorio.
 
 ```html
 <span class="version-pill" title="Versión publicada el 30 de octubre de 2026">
-  <span aria-hidden="true">🌿</span> v1.5
+  <span aria-hidden="true">🌿</span> v1.6
 </span>
 ```
 
@@ -600,7 +712,7 @@ historial de abajo cuenta qué trajo.
 
 | Cuánto sube | Cuándo |
 |---|---|
-| **v1.5 → v1.6** | Cualquier publicación: una función nueva, un arreglo, un texto, un precio |
+| **v1.6 → v1.7** | Cualquier publicación: una función nueva, un arreglo, un texto, un precio |
 | **v1.x → v2.0** | Solo un rediseño grande o un cambio de fondo en cómo funciona la página |
 
 ### Al subir la versión, acuérdate de
@@ -614,6 +726,7 @@ historial de abajo cuenta qué trajo.
 
 | Versión | Fecha | Qué trajo |
 |---|---|---|
+| **v1.6** | 30 oct 2026 | **Halloween.** Entrada "Noche de niebla" a pantalla completa con un fantasmita (luna, niebla, murciélagos, calabazas; dice "¡Buuu!", se asusta si lo tocas) al entrar y al recargar, pero no al volver desde otra página del sitio. Decoración completa de la portada, telarañas y arañas en las 7 páginas (secciones, fotos y algunas tarjetas de producto), fantasmita que se asoma tras el botón de WhatsApp y 404 "Un fantasma se llevó esta página". El banner de cookies y el aviso de pedidos esperan a que acabe la entrada. Todo se apaga solo el 2 de noviembre. **Se quita el anuncio en video** (código, video, regla de caché y fila de la política de cookies; ver "El anuncio en video que hubo"). Además: en computador el titular decía "secretobotánico", todo junto, porque el salto de línea forzado solo existe en celular; ahora lleva su espacio. |
 | **v1.5** | 30 oct 2026 | **Botón "Descargar la app" al lado del carrito**, solo en celulares y tabletas (hasta 950px). Donde el navegador deja instalar con un toque (Chrome o Samsung en Android) abre su ventana de instalar; donde no (iPhone siempre), una ventanita con los pasos: Compartir → Agregar a inicio en iPhone, menú ⋮ → Instalar aplicación en Android. No sale si la página ya se abrió como app. **Se quita el aviso automático** de abajo ("Tenla siempre a mano"), que salía solo cuando el navegador quería; con él se va `botanica_instalar_no` (fuera de la política de cookies, que cambia de fecha). Para que el botón quepa, el menú se ajusta: el botón Catálogo se esconde hasta 950px, "Ver productos" hasta 560px, y en celulares de 320 a 380px los círculos del menú bajan a 36px. Así "Alma Botánica" ya no se parte en dos o tres líneas en ningún ancho (antes pasaba entre 901 y 950px). |
 | **v1.4** | 15 oct 2026 | **Todo mensaje de WhatsApp que sale de la página empieza con "¡Hola Rosa! 🌿 Vengo de la página web de Alma Botánica."**, seguido de lo que eligió la persona, para que Rosa sepa que viene de la web y no de otro lado. Son los 28 enlaces del HTML (cada uno con su motivo: consulta, garantía, retracto, PQR…), el de `llms.txt` y los mensajes del botón flotante, la ficha, el carrito, el test y las reseñas. Vive en `js/wa.js`, que además pone el saludo a cualquier enlace a WhatsApp que no lo traiga. Ajustes del mismo día, tras una revisión independiente: planes B con el saludo por si `js/wa.js` no carga, el quitado de un "Hola Rosa" repetido ya no corta nombres como "Hola Rosa Pérez", y en Analytics el evento `whatsapp_enlace` manda el motivo y la página en vez de la URL entera. El total del carrito ya no dice "más o menos": ahora es "Entonces serían: $X, ¿verdad?". |
 | **v1.3** | 15 oct 2026 | **Página más corta y enfocada en los productos.** **Carrito:** los campos de "¿A dónde te lo llevamos?" y "Es un regalo" no salían si el carrito se abría desde "Ver carrito"; se borraban al cambiar una cantidad; y la casilla de regalo salía desmarcada aunque el pedido seguía llegando a Rosa como regalo. Ahora salen siempre y conservan lo escrito. **Textos:** sin promesas de efecto médico (minoxidil, "estudios clínicos demuestran", "crecimiento extremo"); los kits con un solo nombre, en singular y "por kit" en vez de "500 ml"; FAQ de kits y de envíos al día; en la portada, una garantía que existe (la legal) y fuera el "Cancela cuando quieras". **Legal:** la política de cookies declara todo lo que se guarda en el navegador, privacidad explica los datos de entrega y el nombre del catálogo, y ventas dice lo mismo que la FAQ (solo Cartagena). **Ventanas:** la foto de una ficha ya cerrada seguía encima de la página y dejaba muerta una franja del grid y del menú del celular; ahora ninguna capa cerrada se toca ni se enfoca, el foco entra en cada ventana y vuelve al cerrar, Escape cierra solo la de arriba y el scroll de fondo no se suelta mientras quede una abierta. "Ver producto" desde el carrito abre la presentación que está en el carrito. **Además:** el buscador encuentra sin tildes ("tonico"), el test lleva al principio del resultado, el botón de WhatsApp ya no dice "Hice el test" sin haberlo hecho, «Ver mapa» carga solo el mapa, los nombres largos ya no se cortan a media palabra en la portada del PDF, todo se puede usar con el teclado (saltar al contenido, banner de cookies entre lo primero del Tab, ampliar fotos de la ficha, comparadores con foco visible), la 404 funciona en cualquier dirección, los campos del celular no hacen zoom en iPhone, PDF regenerado con vigencia de octubre, Cambios/Garantía/PQR del pie llevan a las políticas de venta (y el título de la sección ya no queda bajo la cabecera), ids únicos en los comparadores, enlaces de Instagram sin rastreadores, el contador del carrito ya no muestra un "0" con el carrito vacío, el carrito cerrado no recibe el foco del tabulador, Escape o un clic fuera de "¿Agregar uno más?" ya no abren el carrito, el anuncio en video ya no se abre encima del banner de cookies, y el distintivo de versión ya no queda bajo el menú. |
@@ -725,7 +838,8 @@ Si se añade algo que use `localStorage`, `sessionStorage` o cookies, hay que
 sumarlo a la tabla de `cookies.html` (sección 2) y, si es un dato personal,
 explicarlo en `privacidad.html` (sección 2). Hoy son: `botanica_cart_v1`,
 `alma_cookies_consent_v1`, `botanica_entrega_v1`,
-`botanica_anuncio_visto`, `botanica_avisos_off` y la copia de `sw.js`.
+`botanica_avisos_off` y la copia de `sw.js`. (La entrada de Halloween no
+guarda nada: decide por el tipo de carga.)
 
 ### 6. El carrito se repinta entero, y su pie no se desplaza
 
@@ -745,7 +859,7 @@ camino, y hay que probarla a 320×568, 360×640 y 375×667.
 ### 7. Ventanas y avisos: se esconden con `visibility`, no solo con `opacity`
 
 Todas las capas que se abren y cierran (ficha de producto, catálogo,
-visores de fotos, carrito, su confirmación, anuncio, menú del celular,
+visores de fotos, carrito, su confirmación, entrada de Halloween, menú del celular,
 pasos para instalar la app,
 avisos y banner de cookies) se esconden con `opacity:0` **y**
 `visibility:hidden`, con el bloque "CAPAS CERRADAS" al final de
@@ -923,9 +1037,13 @@ verdad (Chromium + Playwright), no leyendo el código:
 | **Ventanas** | Abrir y cerrar ficha, visor, carrito, confirmación y menú, también unas encima de otras: que el foco entre y vuelva, que Escape cierre solo la de arriba, que el scroll de fondo siga bloqueado mientras quede una abierta, y que después ninguna zona de la página deje de responder al toque |
 
 > **Ojo con el navegador de pruebas:** el Chromium de Playwright **no trae el
-> códec H.264**, así que el video del anuncio no se reproduce ahí. Eso no es un
-> fallo del sitio — en cualquier navegador real funciona. Para probar la lógica
-> del anuncio hay que simular el elemento `<video>`.
+> códec H.264**: si algún día vuelve un video, ahí no se reproduce (no es un
+> fallo del sitio) y hay que simular el elemento `<video>`.
+>
+> **Para probar la entrada de Halloween:** cada contexto nuevo de Playwright
+> es una "entrada desde fuera", así que sale. Para que no salga, abrir la
+> página con `referer` del propio sitio. Para probar fechas, `page.clock`.
+> El fantasma flota: para tocarlo hay que hacer clic con `force:true`.
 
 ### Fallos que se encontraron probando (no leyendo)
 
@@ -942,7 +1060,7 @@ Se dejan anotados porque son el tipo de cosa que vuelve a aparecer:
 - **La barra de navegación desbordaba** 104px entre 768 y 900px al añadirle dos
   enlaces: en esa franja se enseñan todos sin hamburguesa.
 - **El modal del video se quedaba colgado** si el video no cargaba: sin duración
-  no hay evento `ended` ni cuenta atrás.
+  no hay evento `ended` ni cuenta atrás. (El anuncio ya no existe desde la v1.6.)
 - **Los campos de entrega y regalo desaparecían.** Se montaban solo al pulsar
   el icono del carrito y el pie se repinta en cada cambio: no salían desde
   "Ver carrito", se borraban al cambiar una cantidad y la casilla de regalo
@@ -952,7 +1070,16 @@ Se dejan anotados porque son el tipo de cosa que vuelve a aparecer:
   Ver la regla 6 de "Cosas que hay que recordar al editar".
 - **El anuncio en video tapaba el banner de cookies.** Un plazo de respaldo
   de 6 s lo abría aunque la persona aún no hubiera decidido. Ahora el
-  respaldo solo actúa si el banner ya no está.
+  respaldo solo actúa si el banner ya no está. (Con la entrada de Halloween
+  es al revés: el banner espera a la entrada.)
+- **Los brazos del fantasma salían despegados.** Una animación CSS sobre un
+  elemento SVG pisa el `transform` que el elemento trae en su atributo: el
+  giro va en un `<g>` y la animación en otro.
+- **La colita del fantasma se quedaba plana** un instante: al pasar de "ola
+  arriba" a "ola abajo", el punto medio es una línea recta. Ahora la ola se
+  corre de lado sin cambiar de altura.
+- **Las telarañas de las clientas no se veían:** iban en el carrusel, que
+  `js/extras.js` esconde para poner el comparador Antes/Después.
 - **Una foto invisible tapaba la página.** La foto activa de la ficha lleva
   `pointer-events:auto` y, con la ficha cerrada solo con `opacity:0`, seguía
   encima del grid: tras abrir y cerrar cualquier producto, una franja de la

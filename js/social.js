@@ -86,11 +86,22 @@
     if (sessionStorage.getItem('botanica_avisos_off') === '1') return;
   } catch (_) {}
 
-  /* No se arranca hasta que el banner de cookies deje la pantalla libre */
+  /* No se arranca hasta que la pantalla quede libre: ni la entrada a
+     pantalla completa (html.intro-activa, hoy el fantasma de Halloween)
+     ni el banner de cookies, que sale justo después de ella. */
   function arrancar() { relojes.push(setTimeout(pintar, PRIMERO_MS)); }
-  if (document.body.classList.contains('ck-abierto')) {
-    document.addEventListener('alma:cookies-resueltas', arrancar, { once: true });
+  function mirarBanner() {
+    if (document.body.classList.contains('ck-abierto')) {
+      document.addEventListener('alma:cookies-resueltas', arrancar, { once: true });
+    } else {
+      arrancar();
+    }
+  }
+  if (document.documentElement.classList.contains('intro-activa')) {
+    /* cookies.js pone el banner al recibir el mismo aviso; se mira en
+       el turno siguiente, cuando ya está puesto */
+    document.addEventListener('alma:intro-terminada', function () { setTimeout(mirarBanner, 0); }, { once: true });
   } else {
-    arrancar();
+    mirarBanner();
   }
 })();

@@ -12,18 +12,18 @@
    - El CSS, el JavaScript y las fotos salen de la copia primero, porque
      van versionados con ?v= y solo cambian cuando cambia ese número.
 
-   El PDF del catálogo y el video del anuncio NO se guardan: son 7 MB
-   entre los dos y no vale la pena ocupar el móvil de nadie con eso.
+   El PDF del catálogo NO se guarda: son 5,7 MB y no vale la pena
+   ocupar el móvil de nadie con eso.
 
    Al cambiar la VERSION de aquí abajo se borran las copias viejas. Hay
    que subirla cuando se suba el ?v= del HTML. */
 
-const VERSION = 'alma-v20261030';
+const VERSION = 'alma-v20261031';
 const ESENCIALES = [
   '/',
   '/index.html',
-  '/css/reset.css?v=20261030',
-  '/css/layout.css?v=20261030',
+  '/css/reset.css?v=20261031',
+  '/css/layout.css?v=20261031',
   '/img/Img%20Logo/LOGO%20-%20ALMA%20BOTANICA.webp',
   '/favicon.ico',
   '/site.webmanifest'
@@ -56,8 +56,8 @@ self.addEventListener('fetch', (ev) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;   /* fuentes, analytics: a su aire */
 
-  /* Los archivos pesados no se guardan */
-  if (url.pathname.endsWith('.pdf') || url.pathname.startsWith('/video/')) return;
+  /* El PDF, que pesa, no se guarda */
+  if (url.pathname.endsWith('.pdf')) return;
 
   const esPagina = req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/';
 

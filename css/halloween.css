@@ -1,0 +1,396 @@
+/* ═══════════════════════════════════════════════════
+   HALLOWEEN 2026 — tema de temporada
+   ═══════════════════════════════════════════════════
+   Todo cuelga de html.halloween (o de html.hw-tapa), que solo pone
+   js/halloween.js dentro de las fechas. Fuera de ellas este archivo no
+   pinta nada. Para quitarlo del todo, ver el README, "Halloween 2026".
+
+   Colores: la noche y la calabaza son las únicas tintas nuevas. La luna,
+   las velas y los textos usan el dorado y el bronce de la marca. */
+html.halloween{
+  --hw-noche:#0e0a14;
+  --hw-noche-2:#1b1320;
+  --hw-tierra:#2a1c16;
+  --hw-calabaza:#e58a2f;
+  --hw-calabaza-deep:#c96f22;
+  --hw-luz:#f3d98f;
+  --hw-crema:#fbf6ea;
+  --hw-cielo:radial-gradient(ellipse at 74% 16%,rgba(243,217,143,.2),transparent 46%),
+             linear-gradient(180deg,#0e0a14 0%,#1b1320 55%,#2a1c16 100%);
+}
+
+/* ── La tapa: noche desde el primer pintado, hasta que entra la escena.
+   Solo tapa a la vista (no atrapa toques) y se va sola a los 5 s por si
+   algo fallara: la página nunca se queda escondida. */
+html.hw-tapa::after{
+  content:'';position:fixed;inset:0;z-index:2147482999;pointer-events:none;
+  background:var(--hw-cielo);
+  animation:hwTapaFuera .4s ease 5s forwards;
+}
+@keyframes hwTapaFuera{to{opacity:0;visibility:hidden}}
+
+/* ═══ LA ENTRADA "NOCHE DE NIEBLA" ═══ */
+.hw-intro{
+  position:fixed;inset:0;z-index:2147483000;overflow:hidden;
+  background:var(--hw-cielo);color:var(--hw-crema);
+  opacity:0;transition:opacity .35s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.hw-intro.open{opacity:1}
+.hw-intro.salir{opacity:0;transition:opacity .75s ease .1s}
+.hw-cielo{position:absolute;inset:0;pointer-events:none}
+
+/* Estrellas */
+.hw-estrellas span{
+  position:absolute;width:var(--t,1.5px);height:var(--t,1.5px);border-radius:50%;
+  background:#fff8e6;box-shadow:0 0 4px rgba(255,248,230,.8);
+  animation:hwBrilla 2.4s ease-in-out infinite alternate;
+}
+@keyframes hwBrilla{from{opacity:.25}to{opacity:1}}
+
+/* Luna */
+.hw-luna{
+  position:absolute;top:9%;right:11%;
+  width:clamp(84px,22vmin,170px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 36% 34%,#fffbea 0,#f6e3a6 38%,#d9b465 78%,#c9a15a 100%);
+  box-shadow:0 0 50px 14px rgba(243,217,143,.32),0 0 140px 50px rgba(201,161,90,.16);
+  animation:hwLuna 1.2s ease both;
+}
+.hw-luna::before,.hw-luna::after{content:'';position:absolute;border-radius:50%;background:rgba(201,161,90,.35)}
+.hw-luna::before{width:20%;height:20%;top:28%;left:52%}
+.hw-luna::after{width:13%;height:13%;top:60%;left:30%}
+@keyframes hwLuna{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+
+/* Murciélagos que cruzan el cielo */
+.hw-bat{position:absolute;left:0;color:#07050a;opacity:0}
+.hw-bat svg{width:100%;height:auto;animation:hwAleteo .2s ease-in-out infinite alternate;transform-origin:center 40%}
+.hw-bat1{top:22%;width:clamp(36px,9vmin,58px);animation:hwCruzaD 3.6s linear .8s both}
+.hw-bat2{top:33%;width:clamp(26px,6.5vmin,40px);animation:hwCruzaI 4.4s linear 1.3s both}
+.hw-bat3{top:13%;width:clamp(22px,5.5vmin,32px);animation:hwCruzaD 4s linear 2.1s both}
+.hw-bat2 svg{animation-duration:.24s}
+@keyframes hwAleteo{from{transform:scaleY(1)}to{transform:scaleY(.45)}}
+@keyframes hwCruzaD{
+  0%{opacity:1;transform:translate(-15vw,0)}
+  25%{transform:translate(20vw,-4vh)}
+  50%{transform:translate(52vw,3vh)}
+  75%{transform:translate(82vw,-3vh)}
+  100%{opacity:1;transform:translate(118vw,2vh)}
+}
+@keyframes hwCruzaI{
+  0%{opacity:1;transform:translate(115vw,0) scaleX(-1)}
+  33%{transform:translate(70vw,5vh) scaleX(-1)}
+  66%{transform:translate(30vw,-3vh) scaleX(-1)}
+  100%{opacity:1;transform:translate(-18vw,2vh) scaleX(-1)}
+}
+
+/* Niebla: degradados (sin filtros), que en celulares de gama baja
+   un blur grande se nota */
+.hw-niebla{
+  position:absolute;left:0;width:200%;height:40%;
+  background:
+    radial-gradient(ellipse 22% 50% at 12% 60%,rgba(240,232,220,.2),transparent 70%),
+    radial-gradient(ellipse 26% 46% at 38% 50%,rgba(240,232,220,.15),transparent 70%),
+    radial-gradient(ellipse 22% 50% at 62% 60%,rgba(240,232,220,.2),transparent 70%),
+    radial-gradient(ellipse 26% 46% at 88% 50%,rgba(240,232,220,.15),transparent 70%);
+  opacity:0;
+}
+.hw-niebla1{bottom:10%;animation:hwNieblaEntra 1.4s ease .3s forwards,hwNiebla 18s linear infinite}
+.hw-niebla2{bottom:-12%;animation:hwNieblaEntra 1.4s ease .6s forwards,hwNiebla 26s linear infinite reverse}
+@keyframes hwNieblaEntra{to{opacity:1}}
+@keyframes hwNiebla{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* El suelo: colinas, romero en silueta y dos calabazas encendidas */
+.hw-suelo{position:absolute;left:0;right:0;bottom:0;height:clamp(70px,17vh,150px)}
+.hw-colinas{position:absolute;inset:0;width:100%;height:100%}
+.hw-cal{position:absolute;bottom:12%}
+.hw-cal1{left:9%;width:clamp(40px,11vmin,74px)}
+.hw-cal2{right:11%;width:clamp(30px,8vmin,54px);bottom:22%}
+.hw-calabaza{width:100%;height:auto;overflow:visible}
+.hw-cara{animation:hwVela 1.7s ease-in-out infinite alternate;filter:drop-shadow(0 0 4px rgba(255,211,122,.9))}
+.hw-cal2 .hw-cara{animation-delay:.6s}
+@keyframes hwVela{0%{opacity:.7}40%{opacity:1}55%{opacity:.82}100%{opacity:1}}
+
+/* Saltar */
+.hw-saltar{
+  position:absolute;z-index:3;
+  top:calc(env(safe-area-inset-top,0px) + 16px);right:16px;
+  display:inline-flex;align-items:center;gap:.4em;
+  padding:.6em 1.15em;border-radius:var(--radius-full);
+  background:rgba(255,255,255,.08);border:1px solid rgba(243,217,143,.38);
+  color:var(--hw-crema);font-family:var(--font-m);font-size:.64rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;cursor:pointer;
+  animation:hwAparece .4s ease .5s both;
+  transition:background-color var(--dur-f),border-color var(--dur-f);
+}
+.hw-saltar span{font-size:1rem;line-height:1}
+.hw-saltar:hover{background:rgba(255,255,255,.16);border-color:var(--hw-luz)}
+.hw-saltar:focus-visible{outline:2px solid var(--hw-luz);outline-offset:3px}
+
+/* La escena: fantasma arriba, saludo debajo */
+.hw-escena{
+  position:absolute;inset:0;z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(.8rem,3vh,1.6rem);padding:4.5rem 1.25rem clamp(80px,19vh,160px);
+  text-align:center;pointer-events:none;
+}
+.hw-fantasma-caja{
+  position:relative;width:clamp(118px,34vmin,200px);pointer-events:auto;
+  animation:hwSube 1.1s cubic-bezier(.2,.9,.3,1) .35s both;
+}
+@keyframes hwSube{from{opacity:0;transform:translateY(55vh) scale(.7)}to{opacity:1;transform:none}}
+
+.hw-fantasma{
+  display:block;width:100%;padding:0;background:none;border:0;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  filter:drop-shadow(0 0 18px rgba(255,248,230,.42));
+  animation:hwFlota 2.6s ease-in-out 1.45s infinite;
+}
+.hw-fantasma:focus-visible{outline:2px dashed var(--hw-luz);outline-offset:6px;border-radius:50%}
+@keyframes hwFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* Sombra en el suelo, que se encoge cuando el fantasma sube */
+.hw-sombra{
+  position:absolute;left:50%;bottom:-14%;width:62%;height:12%;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(0,0,0,.45),transparent 70%);
+  transform:translateX(-50%);animation:hwSombra 2.6s ease-in-out 1.45s infinite;
+}
+@keyframes hwSombra{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(.8);opacity:.7}}
+
+/* El fantasma (dibujo compartido por la entrada, la decoración y la 404) */
+.hw-fsvg{display:block;width:100%;height:auto;overflow:visible}
+.hw-ojos{transform-box:fill-box;transform-origin:center;animation:hwParpadeo 3.4s ease-in-out 1.6s infinite}
+@keyframes hwParpadeo{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+/* El brazo derecho saluda girando desde el hombro (coordenadas del dibujo) */
+.hw-brazo-d{transform-box:view-box;transform-origin:100px 90px}
+.hw-intro .hw-brazo-d{animation:hwSaluda .55s ease-in-out 1.5s 4 alternate}
+@keyframes hwSaluda{from{transform:rotate(0)}to{transform:rotate(-42deg)}}
+.hw-ojos-susto,.hw-boca-susto{display:none}
+.hw-susto .hw-ojos,.hw-susto .hw-boca{display:none}
+.hw-susto .hw-ojos-susto,.hw-susto .hw-boca-susto{display:inline}
+.hw-susto .hw-fsvg{animation:hwTiembla .09s linear 6}
+@keyframes hwTiembla{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px) rotate(-2deg)}75%{transform:translateX(4px) rotate(2deg)}}
+
+/* "¡Buuu!" — encima del fantasma, para que nunca se salga por un lado */
+.hw-burbuja{
+  position:absolute;left:50%;bottom:calc(100% + 8px);
+  width:max-content;max-width:min(78vw,280px);
+  background:var(--hw-crema);color:var(--bronze-deep);
+  font-family:var(--font-d);font-size:clamp(1.05rem,4.4vmin,1.5rem);line-height:1.25;
+  padding:.45em .95em;border-radius:18px;
+  box-shadow:0 8px 26px rgba(0,0,0,.35);
+  transform-origin:center bottom;
+  animation:hwBurbuja .5s cubic-bezier(.3,1.6,.5,1) 1.35s both;
+}
+.hw-burbuja::after{
+  content:'';position:absolute;top:100%;left:50%;margin-left:-8px;
+  border:8px solid transparent;border-top-color:var(--hw-crema);border-bottom:0;
+}
+@keyframes hwBurbuja{from{opacity:0;transform:translateX(-50%) scale(.2)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+.hw-susto .hw-burbuja{animation:hwBurbuja .4s cubic-bezier(.3,1.6,.5,1) both}
+
+.hw-textos{animation:hwAparece .7s ease 2s both}
+.hw-logo{
+  width:clamp(44px,11vmin,60px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;
+  margin:0 auto .7rem;border:2px solid rgba(243,217,143,.6);
+  box-shadow:0 0 22px rgba(243,217,143,.25);
+}
+.hw-titulo{
+  font-family:var(--font-d);font-size:clamp(2rem,8vw,3.4rem);line-height:1.08;
+  color:var(--hw-luz);text-shadow:0 0 26px rgba(243,217,143,.35);
+}
+.hw-sub{
+  margin-top:.45rem;font-size:clamp(.82rem,3.4vw,1rem);letter-spacing:.04em;
+  color:rgba(251,246,234,.82);
+}
+@keyframes hwAparece{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Salida: el fantasma "se te viene encima" y la niebla se abre */
+.hw-intro.salir .hw-fantasma-caja{animation:hwSeVa .7s ease-in forwards}
+.hw-intro.salir .hw-textos{animation:hwTextoSeVa .45s ease forwards}
+.hw-intro.salir .hw-saltar{opacity:0;transition:opacity .2s}
+@keyframes hwSeVa{from{opacity:1;transform:none}to{opacity:0;transform:scale(2.6) translateY(-4%)}}
+@keyframes hwTextoSeVa{to{opacity:0;transform:translateY(-10px)}}
+
+/* Celular acostado o pantallas muy bajas */
+@media (max-height:520px){
+  .hw-escena{flex-direction:row;gap:2rem;padding:3.5rem 1.25rem 3rem}
+  .hw-fantasma-caja{width:clamp(90px,30vh,150px)}
+  .hw-logo{display:none}
+  .hw-titulo{font-size:clamp(1.7rem,6vw,2.4rem)}
+  .hw-suelo{height:60px}
+}
+
+/* ═══ DECORACIÓN DE LA PORTADA ═══ */
+
+/* Píldora "Edición Halloween", bajo la de la versión */
+.hw-pill{
+  display:flex;width:fit-content;align-items:center;gap:.4em;
+  background:linear-gradient(135deg,#2a1c22,#3b2530);color:var(--hw-luz);
+  border:1px solid rgba(229,138,47,.5);
+  padding:.32em .9em;border-radius:var(--radius-full);
+  font-family:var(--font-m);font-size:.58rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;
+  margin-bottom:.8rem;box-shadow:0 4px 14px rgba(229,138,47,.2);
+}
+.hw-pill span{font-size:.8rem;line-height:1}
+
+/* Barra de progreso: calabaza y dorado */
+html.halloween #progBar{background:linear-gradient(90deg,var(--hw-calabaza-deep),var(--hw-calabaza),var(--gold))}
+
+/* Luna detrás de la foto de Rosa */
+.hw-luna-hero{
+  position:absolute;top:-3%;left:0;width:30%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 36% 34%,#fffbea 0,#f6e3a6 40%,#e2c27a 80%,#c9a15a 100%);
+  box-shadow:0 0 40px 12px rgba(243,217,143,.4);
+  opacity:.9;
+}
+.hw-luna-hero::before{content:'';position:absolute;width:18%;height:18%;top:30%;left:54%;border-radius:50%;background:rgba(201,161,90,.32)}
+
+/* Murciélagos del hero: van detrás del contenido (en el fondo del hero),
+   así pasan por detrás de la foto de Rosa */
+.hw-murcielagos{position:absolute;inset:0;overflow:hidden}
+.hw-vuela{position:absolute;left:0;color:rgba(42,35,24,.72);opacity:0}
+.hw-vuela svg{width:100%;height:auto;animation:hwAleteo .22s ease-in-out infinite alternate;transform-origin:center 40%}
+.hw-v1{top:20%;width:34px;animation:hwHeroD 14s linear 1s infinite}
+.hw-v2{top:34%;width:24px;animation:hwHeroI 17s linear 5s infinite}
+.hw-v3{top:12%;width:28px;animation:hwHeroD 15s linear 9s infinite}
+@keyframes hwHeroD{
+  0%{opacity:1;transform:translate(-60px,0)}
+  30%{transform:translate(30vw,-30px)}
+  60%{transform:translate(62vw,24px)}
+  100%{opacity:1;transform:translate(calc(100vw + 60px),-10px)}
+}
+@keyframes hwHeroI{
+  0%{opacity:1;transform:translate(calc(100vw + 40px),0) scaleX(-1)}
+  50%{transform:translate(45vw,30px) scaleX(-1)}
+  100%{opacity:1;transform:translate(-60px,-12px) scaleX(-1)}
+}
+
+/* Telarañas de esquina (en toda la página y en todas las páginas).
+   js/halloween.js las pone con tela(): la esquina, el tamaño y el tono
+   van en clases. El trazo es de 1px siempre (non-scaling-stroke). */
+.hw-telarana{position:absolute;z-index:0;pointer-events:none;height:auto;color:rgba(108,95,73,.42)}
+.hw-telarana g{stroke-width:1px}
+.hw-tela-ai{top:0;left:0}
+.hw-tela-ad{top:0;right:0;transform:scaleX(-1)}
+.hw-tela-bi{bottom:0;left:0;transform:scaleY(-1)}
+.hw-tela-bd{bottom:0;right:0;transform:scale(-1,-1)}
+.hw-tela-m{width:clamp(70px,12vw,140px)}
+.hw-tela-s{width:clamp(40px,9vw,58px)}
+.hw-tela-clara{color:rgba(255,248,230,.32)}
+/* Encima de una foto: blanca, con una sombrita para que se lea en
+   cualquier fondo (pasto, frascos, cabello) */
+.hw-tela-foto{z-index:2;color:rgba(255,255,255,.92);filter:drop-shadow(0 0 1.2px rgba(0,0,0,.6))}
+.hw-tela-foto g{stroke-width:1.2px}
+.hw-tela-retrato{z-index:2;width:clamp(56px,12vw,92px)}
+.hw-tl-hero{top:calc(var(--nav-h) + 3px);width:clamp(80px,14vw,160px)}
+/* Donde va una telaraña hace falta un position. Estas cajas no lo tenían
+   (y no tienen hijos absolutos que pudieran moverse por eso). */
+html.halloween .legal-main,
+html.halloween .nf-main,
+html.halloween .rcard{position:relative}
+html.halloween .thanks-block{position:relative;overflow:hidden}
+
+/* Las arañas: cuelgan del borde de arriba de su sección. La caja recorta
+   el hilo por arriba, así que basta con mover hilo y araña juntos: el
+   hilo "se alarga" solo. El alto lo pone js/halloween.js (hasta dónde
+   baja), y el ritmo y el desfase también, para que no vayan a la par. */
+.hw-arana{position:absolute;top:0;width:16px;overflow:hidden;z-index:1;pointer-events:none;color:#2a2318}
+.hw-arana-clara{color:#f6ecd6}
+.hw-arana-mueve{position:absolute;inset:0;animation:hwBaja 4.5s ease-in-out infinite alternate}
+.hw-hilo{position:absolute;left:50%;bottom:12px;width:1px;height:900px;margin-left:-.5px;background:currentColor;opacity:.45}
+.hw-arana svg{position:absolute;left:0;bottom:0;width:16px;height:16px}
+@keyframes hwBaja{from{transform:translateY(-62%)}to{transform:none}}
+
+/* Saludo del pie (con .footer-bottom delante para ganarle a
+   ".footer-bottom p", que le pondría la letra monoespaciada) */
+.footer-bottom .hw-saludo{
+  flex-basis:100%;text-align:center;margin-bottom:.4rem;
+  font-family:var(--font-d);font-size:.98rem;letter-spacing:.02em;color:var(--gold-light);
+}
+
+/* Fantasmitas que flotan por la página, casi transparentes */
+.hw-flotantes{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden;transition:opacity .6s ease}
+/* Sobre el pie oscuro parecerían manchas: ahí se desvanecen */
+html.hw-en-pie .hw-flotantes{opacity:0}
+.hw-flota{position:absolute;left:0;top:0;opacity:0}
+.hw-f1{width:46px;animation:hwDeriva1 34s linear 2s infinite}
+.hw-f2{width:32px;animation:hwDeriva2 42s linear 12s infinite}
+@keyframes hwDeriva1{
+  0%{opacity:0;transform:translate(-60px,78vh)}
+  6%{opacity:.17}
+  25%{transform:translate(24vw,60vh) rotate(6deg)}
+  50%{transform:translate(50vw,68vh) rotate(-5deg)}
+  75%{transform:translate(76vw,48vh) rotate(5deg)}
+  94%{opacity:.17}
+  100%{opacity:0;transform:translate(calc(100vw + 60px),40vh)}
+}
+@keyframes hwDeriva2{
+  0%{opacity:0;transform:translate(calc(100vw + 40px),30vh)}
+  6%{opacity:.15}
+  33%{transform:translate(66vw,40vh) rotate(-6deg)}
+  66%{transform:translate(33vw,24vh) rotate(5deg)}
+  94%{opacity:.15}
+  100%{opacity:0;transform:translate(-50px,34vh)}
+}
+
+/* El que se asoma detrás del botón de WhatsApp. Ocupa el mismo sitio que
+   .wa-btn (y lo sigue cuando el banner de cookies lo sube) pero queda
+   debajo: a ratos sale por la esquina, saluda y se vuelve a esconder. */
+.hw-wa-fantasma{position:fixed;bottom:2rem;right:1.5rem;width:58px;height:58px;z-index:199;pointer-events:none}
+.hw-wa-fantasma .hw-fsvg{
+  position:absolute;left:9px;top:6px;width:40px;opacity:0;
+  animation:hwAsoma 11s ease-in-out 4s infinite;
+}
+@keyframes hwAsoma{
+  0%,60%{opacity:0;transform:translate(0,0) rotate(0) scale(.5)}
+  63%{opacity:1}
+  70%,84%{opacity:1;transform:translate(-36px,-36px) rotate(-16deg) scale(1)}
+  92%{opacity:1;transform:translate(0,0) rotate(0) scale(.5)}
+  95%,100%{opacity:0;transform:translate(0,0) scale(.5)}
+}
+body.ck-abierto .hw-wa-fantasma{bottom:9.5rem}
+
+/* Mientras está la entrada no se ve nada de esto */
+html.intro-activa .hw-flotantes,html.intro-activa .hw-wa-fantasma{display:none}
+
+@media (max-width:900px){
+  .hw-pill{margin-left:auto;margin-right:auto}
+}
+@media (max-width:600px){
+  .hw-f1{width:38px}
+  .hw-f2{width:28px}
+  body.ck-abierto .hw-wa-fantasma{bottom:13rem}
+}
+@media (max-width:380px){
+  .hw-wa-fantasma{bottom:1.2rem;right:1rem;width:50px;height:50px}
+  .hw-wa-fantasma .hw-fsvg{left:7px;top:4px;width:36px}
+}
+
+/* ═══ LA 404 ═══ */
+.hw-404-fantasma{
+  position:relative;display:block;width:118px;margin:2.6rem auto 1rem;padding:0;
+  background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  filter:drop-shadow(0 10px 18px rgba(42,35,24,.18));
+  animation:hwFlota 2.6s ease-in-out infinite;
+}
+.hw-404-fantasma:focus-visible{outline:2px dashed var(--bronze);outline-offset:6px;border-radius:50%}
+.hw-404-fantasma .hw-burbuja{
+  border:1px solid var(--border-gold);box-shadow:var(--shadow);
+  font-size:1.05rem;animation-delay:.6s;
+}
+.hw-404-fantasma.hw-susto .hw-burbuja{animation-delay:0s}
+
+/* ═══ MOVIMIENTO REDUCIDO ═══
+   Quien pidió menos animaciones en su teléfono ve la escena quieta: el
+   fantasma aparece, saluda con el texto y se va. Nada vuela ni flota. */
+@media (prefers-reduced-motion:reduce){
+  .hw-intro *,.hw-intro *::before,.hw-intro *::after,
+  html.halloween .hw-vuela,html.halloween .hw-404-fantasma{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;
+  }
+  .hw-bat,.hw-murcielagos{display:none}
+  /* las arañas se quedan quietas, colgadas abajo del todo */
+  .hw-arana-mueve{animation:none}
+  .hw-intro.salir .hw-fantasma-caja{animation:none;opacity:0;transition:opacity .25s}
+}
