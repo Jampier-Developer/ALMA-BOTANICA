@@ -19,8 +19,9 @@
 **Última sesión de trabajo:** 1 de diciembre de 2026 — **v1.7.**
 1. **El crédito del pie es un enlace:** "Diseño y desarrollo: **JX
    Enterprise**" (antes decía "JX Company") lleva a la web de JX,
-   `https://jx-enterprise.pages.dev/`, con un brillo que lo cruza de derecha
-   a izquierda cada 4 s. En las 7 páginas. Ver "Crédito de desarrollo".
+   `https://jx-enterprise.pages.dev/`, con un maletín dorado al lado y un
+   brillo de ida y vuelta cada 5 s que hace mecerse al maletín. En las 7
+   páginas. Ver "Crédito de desarrollo".
 2. **Fuera el código de Halloween** (ya se había apagado solo el 2 de
    noviembre). Queda su rastro en "Halloween 2026 (ya quitado)".
 3. **Todo el sitio publicado vive ahora en la carpeta `sitio/`.** En la
@@ -53,7 +54,7 @@ cliente (ver "WhatsApp: todo mensaje dice que viene de la página").
 | **Políticas** | La de cookies declara todo lo que se guarda en el navegador; envíos, FAQ y PDF dicen lo mismo (solo Cartagena) |
 | **Catálogo en PDF** | 16 páginas, 5,7 MB, regenerado con los textos nuevos y vigencia de octubre de 2026 |
 | **WhatsApp** | Los 28 enlaces del HTML, el de `llms.txt` y los 5 mensajes que arma el JavaScript (botón flotante, ficha, carrito, test y reseñas) empiezan con el saludo "Vengo de la página web"; probado en las 7 páginas, también sin JavaScript |
-| **Crédito JX** | Enlace a la web de JX Enterprise con brillo en las 7 páginas; el brillo se pausa cuando el pie no está en pantalla. Probado en Edge a 320, 360 y 1366px, sin errores ni desbordes |
+| **Crédito JX** | Enlace a la web de JX Enterprise con maletín y brillo de ida y vuelta en las 7 páginas (sincronía comprobada congelando la animación cuadro a cuadro); el brillo se pausa cuando el pie no está en pantalla. Probado en Edge a 320, 360 y 1366px, sin errores ni desbordes |
 | **Instalar como app** | Botón de descarga junto al carrito hasta 950px: instala con un toque donde el navegador lo deja y, si no (iPhone), enseña los pasos. Probado de 320 a 960px cada 5px, en Chromium y en WebKit (iPhone) |
 | **Ventanas y teclado** | Ninguna ventana cerrada se toca ni se enfoca; el foco entra y vuelve; Escape cierra solo la de arriba; todo se puede usar sin ratón |
 | **Rendimiento** | `width`/`height` en las imágenes (CLS), caché de un año versionada con `?v=` |
@@ -226,13 +227,21 @@ Sitio web de marketing y ventas de **Alma Botánica**, una marca de cosmética c
 - Colores de siempre: "Diseño y desarrollo:" en plateado sobre el pie oscuro
   (en negro sobre el pie claro de `catalogo.html`) y "JX Enterprise" siempre
   en dorado.
-- **El brillo:** una franja clara cruza "JX Enterprise" de derecha a
-  izquierda cada 4 s, con un leve resplandor dorado al pasar; con el mouse
-  encima brilla seguido. Es CSS (`.footer-dev-link` y `@keyframes jxBrillo`
-  en `css/layout.css` y `css/catalogo.css`). En el pie claro del catálogo el
+- **El maletín:** después de "Enterprise" hay un icono de maletín
+  (portafolio) en el mismo dorado y del alto de las letras
+  (`.footer-dev-ico`, una máscara SVG). Es lo único que se mueve.
+- **El brillo va y vuelve, sincronizado con el maletín** (ciclo de 10 s,
+  dos pasadas de 5 s): sale por la derecha, ilumina el maletín, que se mece
+  hacia la izquierda, y cruza las letras hasta la izquierda; luego vuelve
+  por las letras, llega al maletín y este se mece hacia la derecha. Con el
+  mouse encima el ciclo dura 4 s. Es CSS (`.footer-dev-link`,
+  `.footer-dev-ico`, `@keyframes jxBrillo` y `jxMaletin` en
+  `css/layout.css` y `css/catalogo.css`). **Las dos animaciones tienen que
+  durar lo mismo**: si se cambia una, se cambia la otra. En el pie claro del catálogo el
   destello es dorado claro y no blanco, porque el blanco borraba las letras.
   `js/cookies.js` (`vigilarBrilloJX`) lo pausa con `.jx-quieto` mientras el
-  pie no está en pantalla, y con "movimiento reducido" no se anima.
+  pie no está en pantalla (a las dos a la vez, para que sigan juntas), y con
+  "movimiento reducido" no se anima.
 - Analytics recibe el evento `visita_jx` cuando alguien hace clic (solo si
   aceptó las cookies).
 
@@ -725,7 +734,7 @@ historial de abajo cuenta qué trajo.
 
 | Versión | Fecha | Qué trajo |
 |---|---|---|
-| **v1.7** | 1 dic 2026 | **El crédito del pie lleva a la web de JX.** "Diseño y desarrollo: JX Company" pasa a "Diseño y desarrollo: **JX Enterprise**" y "JX Enterprise" es un enlace a `https://jx-enterprise.pages.dev/` (otra pestaña) con un brillo que lo cruza de derecha a izquierda cada 4 s, en los mismos colores; se pausa cuando el pie no está en pantalla y Analytics cuenta los clics (`visita_jx`). En las 7 páginas. **Fuera el código de Halloween** (ya apagado desde el 2 de noviembre). **El sitio publicado pasa a la carpeta `sitio/`**: en la raíz quedan la documentación, `functions/` y `tools/`; Cloudflare Pages publica `sitio/`. |
+| **v1.7** | 1 dic 2026 | **El crédito del pie lleva a la web de JX.** "Diseño y desarrollo: JX Company" pasa a "Diseño y desarrollo: **JX Enterprise**" y "JX Enterprise" es un enlace a `https://jx-enterprise.pages.dev/` (otra pestaña), con un maletín dorado al lado y un brillo que va y vuelve cada 5 s: al pasar por el maletín, este se mece hacia donde va el brillo. Mismos colores; se pausa cuando el pie no está en pantalla y Analytics cuenta los clics (`visita_jx`). En las 7 páginas. **Fuera el código de Halloween** (ya apagado desde el 2 de noviembre). **El sitio publicado pasa a la carpeta `sitio/`**: en la raíz quedan la documentación, `functions/` y `tools/`; Cloudflare Pages publica `sitio/`. |
 | **v1.6** | 30 oct 2026 | **Halloween.** Entrada "Noche de niebla" a pantalla completa con un fantasmita (luna, niebla, murciélagos, calabazas; dice "¡Buuu!", se asusta si lo tocas) al entrar y al recargar, pero no al volver desde otra página del sitio. Decoración completa de la portada, telarañas y arañas en las 7 páginas (secciones, fotos y algunas tarjetas de producto), fantasmita que se asoma tras el botón de WhatsApp y 404 "Un fantasma se llevó esta página". El banner de cookies y el aviso de pedidos esperan a que acabe la entrada. Todo se apaga solo el 2 de noviembre. **Se quita el anuncio en video** (código, video, regla de caché y fila de la política de cookies; ver "El anuncio en video que hubo"). Además: en computador el titular decía "secretobotánico", todo junto, porque el salto de línea forzado solo existe en celular; ahora lleva su espacio. |
 | **v1.5** | 30 oct 2026 | **Botón "Descargar la app" al lado del carrito**, solo en celulares y tabletas (hasta 950px). Donde el navegador deja instalar con un toque (Chrome o Samsung en Android) abre su ventana de instalar; donde no (iPhone siempre), una ventanita con los pasos: Compartir → Agregar a inicio en iPhone, menú ⋮ → Instalar aplicación en Android. No sale si la página ya se abrió como app. **Se quita el aviso automático** de abajo ("Tenla siempre a mano"), que salía solo cuando el navegador quería; con él se va `botanica_instalar_no` (fuera de la política de cookies, que cambia de fecha). Para que el botón quepa, el menú se ajusta: el botón Catálogo se esconde hasta 950px, "Ver productos" hasta 560px, y en celulares de 320 a 380px los círculos del menú bajan a 36px. Así "Alma Botánica" ya no se parte en dos o tres líneas en ningún ancho (antes pasaba entre 901 y 950px). |
 | **v1.4** | 15 oct 2026 | **Todo mensaje de WhatsApp que sale de la página empieza con "¡Hola Rosa! 🌿 Vengo de la página web de Alma Botánica."**, seguido de lo que eligió la persona, para que Rosa sepa que viene de la web y no de otro lado. Son los 28 enlaces del HTML (cada uno con su motivo: consulta, garantía, retracto, PQR…), el de `llms.txt` y los mensajes del botón flotante, la ficha, el carrito, el test y las reseñas. Vive en `js/wa.js`, que además pone el saludo a cualquier enlace a WhatsApp que no lo traiga. Ajustes del mismo día, tras una revisión independiente: planes B con el saludo por si `js/wa.js` no carga, el quitado de un "Hola Rosa" repetido ya no corta nombres como "Hola Rosa Pérez", y en Analytics el evento `whatsapp_enlace` manda el motivo y la página en vez de la URL entera. El total del carrito ya no dice "más o menos": ahora es "Entonces serían: $X, ¿verdad?". |

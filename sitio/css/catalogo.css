@@ -451,35 +451,68 @@ body{
   letter-spacing:.18em;font-weight:800;
 }
 .footer-dev-txt{color:#111}
-/* Enlace a la web de JX Enterprise, con un brillo que pasa de derecha a
-   izquierda cada 4 s, con un leve resplandor dorado al pasar (con el
-   mouse encima brilla seguido). Mismo dorado de siempre; el destello es
-   un dorado casi blanco. El degradado va en el enlace (no en JX y en Enterprise por
-   separado) para que el brillo cruce las dos palabras seguidas.
-   js/cookies.js lo pausa (.jx-quieto) mientras el pie no se ve.
+/* Enlace a la web de JX Enterprise: brillo de ida y vuelta + maletín.
+   Un ciclo de 10 s = dos pasadas de 5 s:
+   - Pasada 1 (0-50%): el brillo sale de la derecha, pasa por el maletín
+     (que se mece hacia la izquierda, hacia donde va el brillo) y cruza
+     las letras hasta la izquierda.
+   - Pasada 2 (50-100%): vuelve de izquierda a derecha por las letras,
+     llega al maletín y este se mece hacia la derecha.
+   Solo se mueve el maletín; las letras quietas. Las dos animaciones
+   (jxBrillo y jxMaletin) duran lo mismo y empiezan juntas, por eso van
+   sincronizadas: si se cambia la duración, cambiarla en las dos.
+   El degradado va en el enlace (no en JX y en Enterprise por separado)
+   para que el brillo cruce las dos palabras seguidas. El maletín es una
+   máscara SVG pintada con el mismo dorado.
+   js/cookies.js pausa las dos (.jx-quieto) mientras el pie no se ve.
    Aquí el pie es CLARO: el destello es dorado claro y no blanco, porque
    el blanco hacía desaparecer las letras sobre el fondo marfil. */
 .footer-dev-link{
   display:inline-block;padding:.15rem .1rem;border-radius:3px;text-decoration:none;
   background:
-    linear-gradient(105deg,transparent 36%,rgba(250,222,140,.9) 45%,#F6D77E 50%,rgba(250,222,140,.9) 55%,transparent 64%),
+    linear-gradient(105deg,transparent 40%,rgba(250,222,140,.9) 47%,#F6D77E 50%,rgba(250,222,140,.9) 53%,transparent 60%),
     linear-gradient(180deg,#E8C86A,#C9A84C);
-  background-size:250% 100%,100% 100%;
+  background-size:300% 100%,100% 100%;
   background-position:0% 0,0 0;background-repeat:no-repeat;
   -webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;
-  animation:jxBrillo 4s ease-in-out infinite;
-  transition:filter .25s ease;
+  animation:jxBrillo 10s ease-in-out infinite;
 }
-.footer-dev-link.jx-quieto{animation-play-state:paused}
-.footer-dev-link:hover,.footer-dev-link:focus-visible{animation-duration:1.4s}
+.footer-dev-ico{
+  display:inline-block;width:1.05em;height:1em;margin-left:.45em;vertical-align:-.12em;
+  background:linear-gradient(180deg,#E8C86A,#C9A84C);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M9 3h6a2 2 0 0 1 2 2v2h3a2 2 0 0 1 2 2v4H2V9a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2zm0 2v2h6V5H9zM2 14h8v1a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-1h8v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M9 3h6a2 2 0 0 1 2 2v2h3a2 2 0 0 1 2 2v4H2V9a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2zm0 2v2h6V5H9zM2 14h8v1a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-1h8v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5z'/%3E%3C/svg%3E") center/contain no-repeat;
+  transform-origin:50% 15%;
+  animation:jxMaletin 10s linear infinite;
+}
+.footer-dev-link.jx-quieto,
+.footer-dev-link.jx-quieto .footer-dev-ico{animation-play-state:paused}
+.footer-dev-link:hover,.footer-dev-link:focus-visible,
+.footer-dev-link:hover .footer-dev-ico,.footer-dev-link:focus-visible .footer-dev-ico{animation-duration:4s}
 .footer-dev-link:focus-visible{outline:1px dashed #C9A84C;outline-offset:3px}
+/* El brillo: 0% = fuera por la derecha, 100% = fuera por la izquierda */
 @keyframes jxBrillo{
   0%{background-position:0% 0,0 0;filter:none}
-  17%{filter:drop-shadow(0 0 5px rgba(232,200,106,.7))}
-  35%,100%{background-position:100% 0,0 0;filter:none}
+  10%{filter:drop-shadow(0 0 5px rgba(232,200,106,.7))}
+  20%,50%{background-position:100% 0,0 0;filter:none}
+  60%{filter:drop-shadow(0 0 5px rgba(232,200,106,.7))}
+  70%,100%{background-position:0% 0,0 0;filter:none}
 }
-@media (prefers-reduced-motion:reduce){ .footer-dev-link{animation:none} }
+/* El maletín se ilumina y se mece justo cuando el brillo le pasa por
+   encima (a los 0,55 s de la pasada 1 y a los 6,45 s de la pasada 2) */
+@keyframes jxMaletin{
+  0%,2%{transform:rotate(0);filter:none}
+  5.5%{transform:rotate(-18deg);filter:brightness(1.55) drop-shadow(0 0 4px rgba(232,200,106,.8))}
+  8%{transform:rotate(7deg);filter:brightness(1.15)}
+  10%{transform:rotate(-3deg)}
+  12%,61%{transform:rotate(0);filter:none}
+  64.5%{transform:rotate(18deg);filter:brightness(1.55) drop-shadow(0 0 4px rgba(232,200,106,.8))}
+  67%{transform:rotate(-7deg);filter:brightness(1.15)}
+  69%{transform:rotate(3deg)}
+  71%,100%{transform:rotate(0);filter:none}
+}
+@media (prefers-reduced-motion:reduce){ .footer-dev-link,.footer-dev-ico{animation:none} }
 
 @media(max-width:480px){
   .cat-legal{gap:.2rem .85rem}
