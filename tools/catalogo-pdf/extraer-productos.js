@@ -2,7 +2,7 @@
    Se evalúa el array tal cual está escrito — son solo textos y listas,
    sin código — para que el PDF y la web nunca digan precios distintos. */
 const fs = require('fs'), path = require('path');
-const RAIZ = path.resolve(__dirname, '../..');
+const RAIZ = path.resolve(__dirname, '../../sitio');
 
 const src = fs.readFileSync(path.join(RAIZ, 'js/forms.js'), 'utf8');
 const ini = src.indexOf('[', src.indexOf('const PRODUCTS'));

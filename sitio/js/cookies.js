@@ -50,7 +50,7 @@
      El ?v= tiene que coincidir con el que llevan los <link> y <script>
      del HTML: js/ se guarda en caché para siempre y la versión es lo
      único que hace que el navegador vuelva a pedir el archivo. */
-  var VERSION = '20261031';
+  var VERSION = '20261201';
   var SCRIPT_ANALYTICS = '/js/analytics.js?v=' + VERSION;
   var SCRIPT_CONTENTSQUARE = '/js/hotjar.js?v=' + VERSION;
 
@@ -164,6 +164,12 @@
           destino: window.ALMA_WA ? window.ALMA_WA.motivo(href) : href.slice(0, 100),
           pagina: location.pathname
         });
+        return;
+      }
+
+      /* Crédito "Diseño y desarrollo: JX Enterprise" del pie */
+      if (el.classList.contains('footer-dev-link')) {
+        window.gtag('event', 'visita_jx', { pagina: location.pathname });
         return;
       }
 
@@ -467,7 +473,7 @@
   }
 
   /* ── Una entrada a pantalla completa delante (html.intro-activa) ──
-     Hoy es el fantasma de Halloween (js/halloween.js). Mientras se ve, el
+     Hoy no hay ninguna (la última fue Halloween 2026). Si vuelve a haber, el
      banner espera: la norma pide que se pueda decidir sin nada encima, y
      tampoco tendría sentido ponerlo debajo. Sale cuando llega
      'alma:intro-terminada', o a los 12 s pase lo que pase. */
@@ -479,9 +485,26 @@
     setTimeout(seguir, 12000);
   }
 
+  /* ── Brillo del crédito "JX Enterprise" del pie ──────────────────
+     El brillo es CSS (.footer-dev-link). Aquí solo se pausa mientras el
+     pie no está en pantalla, para no gastar batería pintando algo que
+     nadie ve. Vive en este archivo porque es el único que cargan todas
+     las páginas. Sin IntersectionObserver el brillo corre siempre. */
+  function vigilarBrilloJX() {
+    var enlaces = document.querySelectorAll('.footer-dev-link');
+    if (!enlaces.length || !('IntersectionObserver' in window)) return;
+    var obs = new IntersectionObserver(function (entradas) {
+      for (var i = 0; i < entradas.length; i++) {
+        entradas[i].target.classList.toggle('jx-quieto', !entradas[i].isIntersecting);
+      }
+    });
+    for (var j = 0; j < enlaces.length; j++) obs.observe(enlaces[j]);
+  }
+
   /* ── Arranque ────────────────────────────────────────────────── */
   function iniciar() {
     escribirAno();
+    vigilarBrilloJX();
     conectarBotonAjustes();
 
     var decision = leerDecision();

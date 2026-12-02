@@ -8,7 +8,7 @@
 [![CSS](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)](/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](/)
 
-**🌐 URL en vivo:** [alma-botanica.store](https://alma-botanica.store/) · **Última actualización:** 30 de octubre de 2026 (hora de Colombia)
+**🌐 URL en vivo:** [alma-botanica.store](https://alma-botanica.store/) · **Última actualización:** 1 de diciembre de 2026 (hora de Colombia)
 
 ---
 
@@ -16,19 +16,20 @@
 
 > **Para quien retome esto más adelante (persona o sesión nueva): empieza por aquí.**
 
-**Última sesión de trabajo:** 30 de octubre de 2026 — **v1.6: Halloween.**
-Entrada "Noche de niebla" con el fantasmita en lugar del anuncio en video
-(que se quitó del todo; queda su rastro en "El anuncio en video que hubo"),
-decoración en la portada, telarañas y arañas en todas las páginas y la 404
-con fantasma. **Se apaga solo** al terminar el lunes festivo **2 de
-noviembre de 2026** (hora Colombia). Ver "Halloween 2026".
-**Pendiente justo después:** quitar el código de Halloween del repositorio
-(los pasos están en "Halloween 2026" → "Cómo quitarlo"). Aunque nadie lo
-quite, a partir del 3 de noviembre no se ve.
-**Antes, ese mismo día (v1.5):** botón **"Descargar la app"** al lado del
-carrito, solo en celulares y tabletas (hasta 950px), y fuera el aviso
-automático de instalar (ver "Instalar la página como app").
-**Versión publicada al cerrar:** v1.6, en vivo desde el 30 de octubre de 2026 (ver el historial en "Versión de la página")
+**Última sesión de trabajo:** 1 de diciembre de 2026 — **v1.7.**
+1. **El crédito del pie es un enlace:** "Diseño y desarrollo: **JX
+   Enterprise**" (antes decía "JX Company") lleva a la web de JX,
+   `https://jx-enterprise.pages.dev/`, con un brillo que lo cruza de derecha
+   a izquierda cada 4 s. En las 7 páginas. Ver "Crédito de desarrollo".
+2. **Fuera el código de Halloween** (ya se había apagado solo el 2 de
+   noviembre). Queda su rastro en "Halloween 2026 (ya quitado)".
+3. **Todo el sitio publicado vive ahora en la carpeta `sitio/`.** En la
+   raíz del repositorio solo quedan la documentación, `functions/` y
+   `tools/`. ⚠️ Cloudflare Pages tiene que publicar `sitio/`: ver "Flujo de
+   despliegue".
+**Antes (30 oct, v1.5 y v1.6):** botón **"Descargar la app"** al lado del
+carrito y el tema de Halloween, que reemplazó al anuncio en video.
+**Versión publicada al cerrar:** v1.7 (ver el historial en "Versión de la página")
 
 **Sesión anterior (14 y 15 de octubre de 2026, v1.3 y v1.4):** revisión completa del sitio; página más corta; arreglo de
 los fallos del carrito; textos de productos, kits, preguntas frecuentes y
@@ -52,7 +53,7 @@ cliente (ver "WhatsApp: todo mensaje dice que viene de la página").
 | **Políticas** | La de cookies declara todo lo que se guarda en el navegador; envíos, FAQ y PDF dicen lo mismo (solo Cartagena) |
 | **Catálogo en PDF** | 16 páginas, 5,7 MB, regenerado con los textos nuevos y vigencia de octubre de 2026 |
 | **WhatsApp** | Los 28 enlaces del HTML, el de `llms.txt` y los 5 mensajes que arma el JavaScript (botón flotante, ficha, carrito, test y reseñas) empiezan con el saludo "Vengo de la página web"; probado en las 7 páginas, también sin JavaScript |
-| **Halloween** | Entrada del fantasma al entrar y al recargar (no al volver desde otra página del sitio), decoración, telarañas y arañas en las 7 páginas, 404 con fantasma. Se apaga solo el 2 de noviembre. Probado en Chromium y WebKit, de 320 a 1600px, con movimiento reducido y con fechas simuladas antes, durante y después |
+| **Crédito JX** | Enlace a la web de JX Enterprise con brillo en las 7 páginas; el brillo se pausa cuando el pie no está en pantalla. Probado en Edge a 320, 360 y 1366px, sin errores ni desbordes |
 | **Instalar como app** | Botón de descarga junto al carrito hasta 950px: instala con un toque donde el navegador lo deja y, si no (iPhone), enseña los pasos. Probado de 320 a 960px cada 5px, en Chromium y en WebKit (iPhone) |
 | **Ventanas y teclado** | Ninguna ventana cerrada se toca ni se enfoca; el foco entra y vuelve; Escape cierra solo la de arriba; todo se puede usar sin ratón |
 | **Rendimiento** | `width`/`height` en las imágenes (CLS), caché de un año versionada con `?v=` |
@@ -101,7 +102,7 @@ Ninguna pendiente. Si surgen nuevas, este es el sitio para anotarlas.
 - [Qué puede hacer la página](#-qué-puede-hacer-la-página)
 - [WhatsApp: todo mensaje dice que viene de la página](#-whatsapp-todo-mensaje-dice-que-viene-de-la-página)
 - [Instalar la página como app](#-instalar-la-página-como-app)
-- [Halloween 2026](#-halloween-2026)
+- [Halloween 2026 (ya quitado)](#-halloween-2026-ya-quitado)
 - [El anuncio en video que hubo](#-el-anuncio-en-video-que-hubo-sep--oct-2026)
 - [Características del sitio](#-características-del-sitio)
 - [Páginas legales](#-páginas-legales)
@@ -218,7 +219,22 @@ Sitio web de marketing y ventas de **Alma Botánica**, una marca de cosmética c
 - Clases: `.testi-layout`, `.testi-img-wrap`, `.testi-img`, `.testi-badge`, `.testi-social`, `.testi-link`
 
 ### 🏷️ Crédito de desarrollo
-- Footer incluye "Diseño y desarrollo: JX Company" con identidad visual propia (plateado + dorado)
+- El pie de las 7 páginas dice "Diseño y desarrollo: **JX Enterprise**", y
+  "JX Enterprise" es un enlace a la web de JX (`https://jx-enterprise.pages.dev/`,
+  se abre en otra pestaña). Cuando JX cambie de dominio, se cambia el
+  `href` de `.footer-dev-link` en las 7 páginas.
+- Colores de siempre: "Diseño y desarrollo:" en plateado sobre el pie oscuro
+  (en negro sobre el pie claro de `catalogo.html`) y "JX Enterprise" siempre
+  en dorado.
+- **El brillo:** una franja clara cruza "JX Enterprise" de derecha a
+  izquierda cada 4 s, con un leve resplandor dorado al pasar; con el mouse
+  encima brilla seguido. Es CSS (`.footer-dev-link` y `@keyframes jxBrillo`
+  en `css/layout.css` y `css/catalogo.css`). En el pie claro del catálogo el
+  destello es dorado claro y no blanco, porque el blanco borraba las letras.
+  `js/cookies.js` (`vigilarBrilloJX`) lo pausa con `.jx-quieto` mientras el
+  pie no está en pantalla, y con "movimiento reducido" no se anima.
+- Analytics recibe el evento `visita_jx` cuando alguien hace clic (solo si
+  aceptó las cookies).
 
 ---
 
@@ -251,7 +267,7 @@ Por eso el sitio funciona así:
 2. **Hasta que no elija, no se carga la medición ni el mapa**: ni Google Analytics, ni ContentSquare, ni el mapa de Google. El botón «Ver mapa» de la sección de ubicación carga **solo el mapa**, como un sí puntual, sin guardar ninguna decisión ni activar la medición.
 3. Si acepta, se activan en ese momento. Si rechaza, no se activa nada y el banner no vuelve a aparecer.
 4. La decisión se guarda en su propio navegador y puede cambiarla cuando quiera con el enlace **"Configuración de cookies"** que está en el pie de todas las páginas.
-5. Si hay una entrada a pantalla completa delante (hoy, el fantasma de Halloween), el banner **espera a que termine**: `js/cookies.js` mira `html.intro-activa` y sale al recibir `alma:intro-terminada` (o a los 12 s, pase lo que pase). Nunca hay nada encima del banner mientras se pide el consentimiento.
+5. Si hay una entrada a pantalla completa delante (hoy no hay ninguna; la última fue el fantasma de Halloween 2026), el banner **espera a que termine**: `js/cookies.js` mira `html.intro-activa` y sale al recibir `alma:intro-terminada` (o a los 12 s, pase lo que pase). Nunca hay nada encima del banner mientras se pide el consentimiento.
 
 Lo que el propio sitio guarda en el navegador para que funcionen el carrito, los datos de entrega, el aviso de pedidos recientes y el modo sin internet **no** pasa por el banner: se queda en el dispositivo y está declarado, uno por uno, en la tabla de `cookies.html`.
 
@@ -289,7 +305,7 @@ En Eventos aparecen estos nombres, que son los que de verdad importan porque mid
 
 ## 🔑 Propiedad
 
-- **El código y todo el contenido del sitio son propiedad de Alma Botánica (Rosa Pérez).** JX Company lo desarrolló; la marca, los textos y las fotografías son del cliente.
+- **El código y todo el contenido del sitio son propiedad de Alma Botánica (Rosa Pérez).** JX Enterprise lo desarrolló; la marca, los textos y las fotografías son del cliente.
 - **Dominio** `alma-botanica.store`: registrado en GoDaddy, a nombre del cliente.
 - **DNS y hosting:** Cloudflare (Cloudflare Pages), a nombre del cliente.
 - **Repositorio:** GitHub, cuenta `Jampier-Developer`.
@@ -345,101 +361,113 @@ El sitio presenta **12 productos** organizados en un grid de 3 columnas. Los 3 m
 
 ## 📁 Estructura de archivos
 
+Desde la v1.7, **todo lo que se publica está dentro de `sitio/`**. En la
+raíz solo queda lo que no es la página: documentación, la función de
+Cloudflare y las herramientas.
+
 ```
 ALMA-BOTANICA/
 │
-├── index.html              # Página principal (landing page)
-├── catalogo.html           # Página del catálogo: descarga el PDF
-├── privacidad.html         # Política de privacidad (noindex)
-├── cookies.html            # Política de cookies (noindex)
-├── terminos.html           # Términos y condiciones (noindex)
-├── ventas.html             # Políticas de venta (noindex)
-├── 404.html                # Página de error propia (noindex)
-│
-├── catalogo-alma-botanica.pdf  # El catálogo que descarga la gente (16 pág.)
-├── sw.js                   # Service worker: hace que funcione sin internet
-│
-├── css/
-│   ├── reset.css           # Variables CSS globales y reset base
-│   ├── layout.css          # Estilos de index.html
-│   ├── legal.css           # Estilos de las 4 páginas legales y la 404
-│   ├── halloween.css       # Tema de Halloween 2026 (se apaga solo el 2/11)
-│   └── catalogo.css        # Estilos exclusivos de catalogo.html
-│
-├── js/
-│   ├── forms.js            # Array PRODUCTS[], modales. Lo comparte en
-│   │                       # window.ALMA_PRODUCTS para el test y los filtros
-│   ├── cart.js             # Carrito, localStorage y el mensaje del pedido
-│   ├── interactions.js     # Nav, FAQ, carruseles, lightbox y almaCapas
-│   ├── halloween.js        # Tema de Halloween 2026: fantasma, decoración y
-│   │                       # telarañas (se apaga solo el 2 de noviembre)
-│   ├── cookies.js          # Banner de consentimiento; inyecta analytics y
-│   │                       # hotjar SOLO si la persona acepta
-│   ├── quiz.js             # El test "¿cuál es para mí?"
-│   ├── filtros.js          # Buscador y filtros del grid
-│   ├── wa.js               # El saludo "Vengo de la página web" de TODOS los
-│   │                       # mensajes de WhatsApp (se carga en las 7 páginas)
-│   ├── whatsapp.js         # Mensaje del botón flotante según la sección
-│   ├── social.js           # Aviso de pedidos recientes
-│   ├── pedidos.js          # ← LOS DATOS de esos pedidos (los pone Rosa)
-│   ├── resenas.js          # Sección de reseñas y su JSON-LD
-│   ├── resenas-datos.js    # ← LAS RESEÑAS (las pone Rosa)
-│   ├── extras.js           # Comparador, regalo y datos de entrega
-│   ├── pwa.js              # Registra sw.js y maneja el botón "Descargar la app"
-│   ├── analytics.js        # Google Analytics (lo carga cookies.js)
-│   ├── hotjar.js           # ContentSquare/Hotjar (lo carga cookies.js)
-│   ├── catalogo.js         # Saludo personalizado en catalogo.html
-│   └── vendor/
-│       ├── pdf-lib.min.js  # Escribe el nombre en el PDF (lo pide forms.js
-│       │                   # solo al descargar el catálogo)
-│       └── LEEME.md
-│
-├── tools/
-│   └── catalogo-pdf/       # Genera el PDF desde los datos del sitio.
-│                           # NO forma parte de la web. Tiene su README.
+├── README.md               # Este archivo
+├── CLAUDE.md               # Notas para Claude (no se sube: está en .gitignore)
 │
 ├── functions/
-│   └── _middleware.js      # Redirect 301 pages.dev -> alma-botanica.store
+│   └── _middleware.js      # Redirect 301 pages.dev -> alma-botanica.store.
+│                           # Va FUERA de sitio/: Cloudflare la busca en la raíz
 │
-├── _headers                # Cache-Control de Cloudflare Pages para css/ y js/
-├── robots.txt              # Permite todo el rastreo, incluidos bots de IA
-├── sitemap.xml             # La portada y el catálogo (lo legal y la 404 llevan noindex)
-├── llms.txt                # Resumen del negocio para asistentes de IA
-├── site.webmanifest        # Iconos y datos de PWA
-├── favicon.ico, favicon.png, apple-touch-icon.png,
-│   icon-192.png, icon-512.png   # Iconos de pestaña y de app (PNG a propósito)
-├── googleb9bed816d05afe45.html  # Verificación de Search Console: NO borrar
+├── tools/
+│   └── catalogo-pdf/       # Genera el PDF desde los datos de sitio/.
+│                           # NO forma parte de la web. Tiene su README.
 │
-└── img/
-    ├── Shampoos/
-    ├── acondicionador/
-    ├── Tonicos-Capilares/
-    ├── Gel/
-    ├── Tratamientos/
-    ├── Kits/
-    ├── Crema para Peinar/
-    ├── BIO REPOLARIZADOR/
-    ├── PREE PO/
-    ├── Termoprotector/
-    ├── Mascarilla Nutritiva/
-    ├── Rescate Supremo/
-    ├── Rosa-Perez-Fundadora/
-    ├── Img Logo/
-    └── Clientes y Resultados/
+└── sitio/                  # ← LA PÁGINA. Cloudflare Pages publica esta carpeta
+    │
+    ├── index.html              # Página principal (landing page)
+    ├── catalogo.html           # Página del catálogo: descarga el PDF
+    ├── privacidad.html         # Política de privacidad (noindex)
+    ├── cookies.html            # Política de cookies (noindex)
+    ├── terminos.html           # Términos y condiciones (noindex)
+    ├── ventas.html             # Políticas de venta (noindex)
+    ├── 404.html                # Página de error propia (noindex)
+    │
+    ├── catalogo-alma-botanica.pdf  # El catálogo que descarga la gente (16 pág.)
+    ├── sw.js                   # Service worker: hace que funcione sin internet
+    │
+    ├── css/
+    │   ├── reset.css           # Variables CSS globales y reset base
+    │   ├── layout.css          # Estilos de index.html
+    │   ├── legal.css           # Estilos de las 4 páginas legales y la 404
+    │   └── catalogo.css        # Estilos exclusivos de catalogo.html
+    │
+    ├── js/
+    │   ├── forms.js            # Array PRODUCTS[], modales. Lo comparte en
+    │   │                       # window.ALMA_PRODUCTS para el test y los filtros
+    │   ├── cart.js             # Carrito, localStorage y el mensaje del pedido
+    │   ├── interactions.js     # Nav, FAQ, carruseles, lightbox y almaCapas
+    │   ├── cookies.js          # Banner de consentimiento; inyecta analytics y
+    │   │                       # hotjar SOLO si la persona acepta. También
+    │   │                       # pausa el brillo del crédito JX fuera de pantalla
+    │   ├── quiz.js             # El test "¿cuál es para mí?"
+    │   ├── filtros.js          # Buscador y filtros del grid
+    │   ├── wa.js               # El saludo "Vengo de la página web" de TODOS los
+    │   │                       # mensajes de WhatsApp (se carga en las 7 páginas)
+    │   ├── whatsapp.js         # Mensaje del botón flotante según la sección
+    │   ├── social.js           # Aviso de pedidos recientes
+    │   ├── pedidos.js          # ← LOS DATOS de esos pedidos (los pone Rosa)
+    │   ├── resenas.js          # Sección de reseñas y su JSON-LD
+    │   ├── resenas-datos.js    # ← LAS RESEÑAS (las pone Rosa)
+    │   ├── extras.js           # Comparador, regalo y datos de entrega
+    │   ├── pwa.js              # Registra sw.js y maneja el botón "Descargar la app"
+    │   ├── analytics.js        # Google Analytics (lo carga cookies.js)
+    │   ├── hotjar.js           # ContentSquare/Hotjar (lo carga cookies.js)
+    │   ├── catalogo.js         # Saludo personalizado en catalogo.html
+    │   └── vendor/
+    │       ├── pdf-lib.min.js  # Escribe el nombre en el PDF (lo pide forms.js
+    │       │                   # solo al descargar el catálogo)
+    │       └── LEEME.md
+    │
+    ├── _headers                # Cache-Control de Cloudflare Pages
+    ├── robots.txt              # Permite todo el rastreo, incluidos bots de IA
+    ├── sitemap.xml             # La portada y el catálogo (lo legal y la 404 llevan noindex)
+    ├── llms.txt                # Resumen del negocio para asistentes de IA
+    ├── site.webmanifest        # Iconos y datos de PWA
+    ├── favicon.ico, favicon.png, apple-touch-icon.png,
+    │   icon-192.png, icon-512.png   # Iconos de pestaña y de app (PNG a propósito)
+    ├── googleb9bed816d05afe45.html  # Verificación de Search Console: NO borrar
+    │
+    └── img/
+        ├── Shampoos/
+        ├── acondicionador/
+        ├── Tonicos-Capilares/
+        ├── Gel/
+        ├── Tratamientos/
+        ├── Kits/
+        ├── Crema para Peinar/
+        ├── BIO REPOLARIZADOR/
+        ├── PREE PO/
+        ├── Termoprotector/
+        ├── Mascarilla Nutritiva/
+        ├── Rescate Supremo/
+        ├── Rosa-Perez-Fundadora/
+        ├── Img Logo/
+        └── Clientes y Resultados/
 ```
+
+> Dentro de `sitio/` las rutas no cambiaron: las páginas se enlazan entre sí
+> igual que antes. En el resto de este README, `index.html`, `css/…`,
+> `js/…` o `img/…` quieren decir `sitio/index.html`, `sitio/css/…`, etc.
 
 ---
 
 ## 💻 Cómo correr localmente
 
-No requiere instalación. Solo abre `index.html` en tu navegador, o usa un servidor local simple:
+No requiere instalación. Solo abre `sitio/index.html` en tu navegador, o usa un servidor local simple **sobre la carpeta `sitio/`**:
 
 ```bash
-# Con Python (viene en macOS/Linux)
-python -m http.server 8000
+# Con Python, desde la raíz del repositorio
+python -m http.server 8000 --directory sitio
 
 # Con VS Code
-# Instala la extensión "Live Server" y haz clic en "Go Live"
+# Instala la extensión "Live Server", clic derecho en sitio/index.html → "Open with Live Server"
 ```
 
 Luego abre `http://localhost:8000` en tu navegador.
@@ -461,7 +489,6 @@ Además del catálogo, el carrito y el pedido por WhatsApp de siempre:
 | **Antes / después** | Barra que se arrastra para comparar las fotos de las clientas | `js/extras.js` |
 | **Datos de entrega** | Nombre, barrio y dirección dentro del mensaje del pedido | `js/extras.js` + `js/cart.js` |
 | **Modo regalo** | Casilla, destinatario y dedicatoria, dentro del pedido | `js/extras.js` + `js/cart.js` |
-| **Halloween 2026** | Entrada del fantasma, decoración y telarañas en todas las páginas, hasta el 2 de noviembre | `js/halloween.js` + `css/halloween.css` |
 
 > **Los pedidos recientes y las reseñas traen contenido de ejemplo.** No se
 > le muestra a nadie: solo aparece abriendo la página con `?demo=1`. Cuando
@@ -575,64 +602,36 @@ Cómo está hecho:
 
 ---
 
-## 🎃 Halloween 2026
+## 🎃 Halloween 2026 (ya quitado)
 
-Tema de temporada pedido el 30 de octubre de 2026. **Se enciende y se
-apaga solo por fecha**, aunque nadie toque el código: del 24 de octubre al
-lunes festivo **2 de noviembre de 2026** a medianoche (hora Colombia).
-Fuera de esas fechas `js/halloween.js` no hace nada y `css/halloween.css`
-no pinta nada (todo cuelga de `html.halloween`).
+Del 24 de octubre al 2 de noviembre de 2026 (v1.6) la página tuvo un tema de
+Halloween: entrada "Noche de niebla" a pantalla completa con un fantasmita
+que saludaba y se asustaba si lo tocabas, decoración de la portada,
+telarañas y arañas en las 7 páginas y una 404 "Un fantasma se llevó esta
+página". Se apagaba solo por fecha. **El código se quitó en la v1.7** (1 de
+diciembre de 2026).
 
-| Qué | Dónde | Cómo |
-|---|---|---|
-| **Entrada "Noche de niebla"** | Solo la portada (su `<script>` lleva `data-intro`) | Noche, luna dorada, estrellas, niebla, murciélagos y calabazas. El fantasmita (con un brote de romero en la cabeza) sube, saluda, dice "¡Buuu!" y aparece "¡Feliz Halloween! de parte de Rosa · Alma Botánica". Unos 4,7 s; luego se "te viene encima" y deja ver la página |
-| **Cuándo sale** | — | Al entrar desde fuera (Google, Instagram, WhatsApp…) y **al recargar**. **No** sale al volver desde otra página del sitio ni con el botón Atrás (se mira el tipo de carga y el `referrer`). No guarda nada en el navegador |
-| **Saltarla** | — | Botón "Saltar", tocar fuera del fantasma (pasado el primer medio segundo) o Escape |
-| **Tocar al fantasma** | — | Se asusta: ojos ">  <", tiembla y dice "¡Ay! Me asustaste tú a mí", "¡Jijiji, cosquillas!"… Cada toque alarga un poco la entrada (tope: 10 s) |
-| **Decoración de la portada** | `index.html` | Píldora "🎃 Edición Halloween", luna detrás de la foto de Rosa, murciélagos en el hero, calabaza / murciélago / fantasma en vez de las florecitas, 🎃 en vez de ❀ en los encabezados, barra de progreso naranja, dos fantasmitas casi transparentes flotando (se desvanecen sobre el pie oscuro), uno que se asoma detrás del botón de WhatsApp y saludo en el pie |
-| **Telarañas y arañas** | Las 7 páginas | Una telaraña por sección, en esquinas que se alternan, y arañas que suben y bajan de su hilo. En la portada, también en 5 tarjetas de producto, la foto de Rosa, la del testimonio y las tarjetas de las clientas. En políticas y catálogo, 3 telarañas y 1 araña. Se ponen con `tela()` y `arana()` |
-| **404** | `404.html` | "¡Buuu! Un fantasma se llevó esta página", con el fantasmita flotando (también se asusta si lo tocas) |
-| **Banner de cookies** | `js/cookies.js` | Espera a que acabe la entrada (ver "Cómo funciona el banner de cookies", punto 5). Lo mismo el aviso de pedidos recientes (`js/social.js`) |
-| **Movimiento reducido** | — | Quien lo pidió en su teléfono ve la escena quieta, más corta (2,6 s), sin fantasmas flotando ni murciélagos; las arañas, quietas |
+**Lo que se dejó a propósito** (no es de Halloween, sirve para cualquier
+entrada a pantalla completa futura): `cuandoAcabeLaIntro()` de
+`js/cookies.js`, la espera de `js/social.js` y `.intro-capa.open` en
+`ABIERTAS` de `js/interactions.js`. Una entrada nueva solo tiene que poner
+`html.intro-activa` mientras se ve y lanzar `alma:intro-terminada` al acabar.
 
-**Para verlo fuera de fechas** (pruebas, o el año que viene): `?halloween=1`
-al final de la dirección.
+**Para repetirlo el año que viene:** los dos archivos están en el commit
+`105ea37` (la v1.6):
 
-**Detalles técnicos que importan:**
+```bash
+git show 105ea37:js/halloween.js  > sitio/js/halloween.js
+git show 105ea37:css/halloween.css > sitio/css/halloween.css
+```
 
-- `js/halloween.js` va **sin `defer`** en el `<head>`: pone la noche
-  (`html.hw-tapa`) antes del primer pintado para que no se vea la página un
-  instante antes del fantasma. La tapa se desvanece sola a los 5 s si algo
-  fallara: la página nunca se queda escondida.
-- La entrada es una capa más de `window.almaCapas` (clase genérica
-  `intro-capa` en `ABIERTAS` de `js/interactions.js`): el foco va a
-  "Saltar" y vuelve al terminar.
-- Los colores nuevos son solo la noche y la calabaza; la luna, las velas y
-  los textos usan el dorado y el bronce de la marca. Nada de rosa.
-- Las fechas están en dos constantes al principio de `js/halloween.js`
-  (`INICIO` y `FIN`).
-
-### Cómo quitarlo (después del 2 de noviembre)
-
-Aunque no se quite, ya no se ve. Para dejar el código limpio (regla de
-"código muerto" del proyecto):
-
-1. Borrar `js/halloween.js` y `css/halloween.css`.
-2. Quitar de las 7 páginas el `<link>` de `halloween.css` y el `<script>`
-   de `halloween.js` (con su comentario "HALLOWEEN 2026"): `index.html`,
-   `404.html`, `catalogo.html` y las 4 políticas.
-3. **Se pueden dejar** (no son de Halloween, sirven para cualquier entrada
-   futura): `cuandoAcabeLaIntro()` de `js/cookies.js`, la espera de
-   `js/social.js` y `.intro-capa.open` en `ABIERTAS` de
-   `js/interactions.js`. Si no se piensa volver a usar una entrada, se
-   pueden quitar también.
-4. Subir la versión (`?v=`, `VERSION` de `js/cookies.js` y de `sw.js`, y
-   la píldora).
-
-**Para repetirlo el año que viene:** recuperar los dos archivos desde el
-historial de git (`git log -- js/halloween.js` da el último commit en que
-existían; `git checkout <ese commit>^ -- js/halloween.js css/halloween.css`),
-cambiar `INICIO` y `FIN`, y volver a poner los enlaces del paso 2.
+Luego cambiar `INICIO` y `FIN` al principio de `js/halloween.js` y volver a
+poner en el `<head>` de las 7 páginas el `<link>` de `halloween.css` y el
+`<script src="js/halloween.js">` **sin `defer`** (en `index.html` con
+`data-intro`, que es lo que enciende la entrada; en las demás sin él, solo
+decoración). En `404.html` las rutas van desde la raíz (`/css/…`). Ver
+`git show 105ea37:index.html` para copiar el bloque exacto. `?halloween=1`
+lo enciende fuera de fechas para probarlo.
 
 ---
 
@@ -679,7 +678,7 @@ y volver a poner los bloques de `index.html`, `js/interactions.js` y
 ## 🏷️ Versión de la página
 
 En la portada, encima de la píldora de "100% Natural", hay un distintivo
-pequeño: **🌿 v1.6**. Sirve para saber de un vistazo qué versión está
+pequeño: **🌿 v1.7**. Sirve para saber de un vistazo qué versión está
 publicada, sin tener que mirar el repositorio.
 
 ### Dónde se cambia
@@ -687,8 +686,8 @@ publicada, sin tener que mirar el repositorio.
 **Un solo sitio.** En `index.html`, dentro de `.hero-content`:
 
 ```html
-<span class="version-pill" title="Versión publicada el 30 de octubre de 2026">
-  <span aria-hidden="true">🌿</span> v1.6
+<span class="version-pill" title="Versión publicada el 1 de diciembre de 2026">
+  <span aria-hidden="true">🌿</span> v1.7
 </span>
 ```
 
@@ -712,7 +711,7 @@ historial de abajo cuenta qué trajo.
 
 | Cuánto sube | Cuándo |
 |---|---|
-| **v1.6 → v1.7** | Cualquier publicación: una función nueva, un arreglo, un texto, un precio |
+| **v1.7 → v1.8** | Cualquier publicación: una función nueva, un arreglo, un texto, un precio |
 | **v1.x → v2.0** | Solo un rediseño grande o un cambio de fondo en cómo funciona la página |
 
 ### Al subir la versión, acuérdate de
@@ -726,6 +725,7 @@ historial de abajo cuenta qué trajo.
 
 | Versión | Fecha | Qué trajo |
 |---|---|---|
+| **v1.7** | 1 dic 2026 | **El crédito del pie lleva a la web de JX.** "Diseño y desarrollo: JX Company" pasa a "Diseño y desarrollo: **JX Enterprise**" y "JX Enterprise" es un enlace a `https://jx-enterprise.pages.dev/` (otra pestaña) con un brillo que lo cruza de derecha a izquierda cada 4 s, en los mismos colores; se pausa cuando el pie no está en pantalla y Analytics cuenta los clics (`visita_jx`). En las 7 páginas. **Fuera el código de Halloween** (ya apagado desde el 2 de noviembre). **El sitio publicado pasa a la carpeta `sitio/`**: en la raíz quedan la documentación, `functions/` y `tools/`; Cloudflare Pages publica `sitio/`. |
 | **v1.6** | 30 oct 2026 | **Halloween.** Entrada "Noche de niebla" a pantalla completa con un fantasmita (luna, niebla, murciélagos, calabazas; dice "¡Buuu!", se asusta si lo tocas) al entrar y al recargar, pero no al volver desde otra página del sitio. Decoración completa de la portada, telarañas y arañas en las 7 páginas (secciones, fotos y algunas tarjetas de producto), fantasmita que se asoma tras el botón de WhatsApp y 404 "Un fantasma se llevó esta página". El banner de cookies y el aviso de pedidos esperan a que acabe la entrada. Todo se apaga solo el 2 de noviembre. **Se quita el anuncio en video** (código, video, regla de caché y fila de la política de cookies; ver "El anuncio en video que hubo"). Además: en computador el titular decía "secretobotánico", todo junto, porque el salto de línea forzado solo existe en celular; ahora lleva su espacio. |
 | **v1.5** | 30 oct 2026 | **Botón "Descargar la app" al lado del carrito**, solo en celulares y tabletas (hasta 950px). Donde el navegador deja instalar con un toque (Chrome o Samsung en Android) abre su ventana de instalar; donde no (iPhone siempre), una ventanita con los pasos: Compartir → Agregar a inicio en iPhone, menú ⋮ → Instalar aplicación en Android. No sale si la página ya se abrió como app. **Se quita el aviso automático** de abajo ("Tenla siempre a mano"), que salía solo cuando el navegador quería; con él se va `botanica_instalar_no` (fuera de la política de cookies, que cambia de fecha). Para que el botón quepa, el menú se ajusta: el botón Catálogo se esconde hasta 950px, "Ver productos" hasta 560px, y en celulares de 320 a 380px los círculos del menú bajan a 36px. Así "Alma Botánica" ya no se parte en dos o tres líneas en ningún ancho (antes pasaba entre 901 y 950px). |
 | **v1.4** | 15 oct 2026 | **Todo mensaje de WhatsApp que sale de la página empieza con "¡Hola Rosa! 🌿 Vengo de la página web de Alma Botánica."**, seguido de lo que eligió la persona, para que Rosa sepa que viene de la web y no de otro lado. Son los 28 enlaces del HTML (cada uno con su motivo: consulta, garantía, retracto, PQR…), el de `llms.txt` y los mensajes del botón flotante, la ficha, el carrito, el test y las reseñas. Vive en `js/wa.js`, que además pone el saludo a cualquier enlace a WhatsApp que no lo traiga. Ajustes del mismo día, tras una revisión independiente: planes B con el saludo por si `js/wa.js` no carga, el quitado de un "Hola Rosa" repetido ya no corta nombres como "Hola Rosa Pérez", y en Analytics el evento `whatsapp_enlace` manda el motivo y la página en vez de la URL entera. El total del carrito ya no dice "más o menos": ahora es "Entonces serían: $X, ¿verdad?". |
@@ -779,6 +779,7 @@ Nueve reglas que, si se olvidan, rompen algo sin avisar:
 ### 1. Al tocar `css/` o `js/`: subir la versión (son tres números)
 
 ```bash
+cd sitio     # desde la v1.7 todo vive aquí
 V=20261014   # la fecha de hoy, AAAAMMDD
 sed -i "s/?v=[0-9]\{8\}/?v=$V/g" *.html js/*.js sw.js
 sed -i "s/VERSION = '[0-9]\{8\}'/VERSION = '$V'/" js/cookies.js
@@ -797,6 +798,7 @@ sed -i "s/alma-v[0-9]\{8\}/alma-v$V/" sw.js
 Para comprobar que quedó parejo:
 
 ```bash
+cd sitio
 grep -oh '?v=[0-9]\+' *.html js/*.js sw.js | sort -u   # una sola línea
 grep -n "VERSION = " js/cookies.js sw.js                # la misma fecha
 ```
@@ -838,8 +840,7 @@ Si se añade algo que use `localStorage`, `sessionStorage` o cookies, hay que
 sumarlo a la tabla de `cookies.html` (sección 2) y, si es un dato personal,
 explicarlo en `privacidad.html` (sección 2). Hoy son: `botanica_cart_v1`,
 `alma_cookies_consent_v1`, `botanica_entrega_v1`,
-`botanica_avisos_off` y la copia de `sw.js`. (La entrada de Halloween no
-guarda nada: decide por el tipo de carga.)
+`botanica_avisos_off` y la copia de `sw.js`.
 
 ### 6. El carrito se repinta entero, y su pie no se desplaza
 
@@ -859,7 +860,7 @@ camino, y hay que probarla a 320×568, 360×640 y 375×667.
 ### 7. Ventanas y avisos: se esconden con `visibility`, no solo con `opacity`
 
 Todas las capas que se abren y cierran (ficha de producto, catálogo,
-visores de fotos, carrito, su confirmación, entrada de Halloween, menú del celular,
+visores de fotos, carrito, su confirmación, entradas a pantalla completa, menú del celular,
 pasos para instalar la app,
 avisos y banner de cookies) se esconden con `opacity:0` **y**
 `visibility:hidden`, con el bloque "CAPAS CERRADAS" al final de
@@ -990,6 +991,14 @@ pareja, están en "Cosas que hay que recordar al editar", regla 1. Son
 
 El sitio se despliega automáticamente en Cloudflare Pages cada vez que se hace push a la rama `main`.
 
+> ⚠️ **Desde la v1.7 Cloudflare publica la carpeta `sitio/`, no la raíz.**
+> En Cloudflare → Workers & Pages → `alma-botanica` → Settings → Build →
+> *Build configuration*: **Build output directory = `sitio`** (Build command
+> vacío, Root directory vacío). La carpeta `functions/` se queda en la raíz
+> del repositorio: Cloudflare la busca ahí, no dentro de `sitio/`.
+> Si se vuelve a poner `/` como salida, la web publicaría la documentación
+> y las herramientas y la portada daría 404.
+
 ```bash
 # 1. Hacer cambios en los archivos
 # 2. Agregar los cambios
@@ -1040,10 +1049,8 @@ verdad (Chromium + Playwright), no leyendo el código:
 > códec H.264**: si algún día vuelve un video, ahí no se reproduce (no es un
 > fallo del sitio) y hay que simular el elemento `<video>`.
 >
-> **Para probar la entrada de Halloween:** cada contexto nuevo de Playwright
-> es una "entrada desde fuera", así que sale. Para que no salga, abrir la
-> página con `referer` del propio sitio. Para probar fechas, `page.clock`.
-> El fantasma flota: para tocarlo hay que hacer clic con `force:true`.
+> **Servidor de pruebas:** se sirve `sitio/`, no la raíz
+> (`python -m http.server 8765 --directory sitio`).
 
 ### Fallos que se encontraron probando (no leyendo)
 

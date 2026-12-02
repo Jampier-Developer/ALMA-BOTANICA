@@ -300,8 +300,33 @@ footer{background:var(--text);padding:5rem 0 0;position:relative;z-index:1}
 .footer-tagline-b{color:var(--sage-light)!important;opacity:.5}
 .footer-dev{width:100%;text-align:center;margin-top:.35rem;font-family:var(--font-m);font-size:.62rem;letter-spacing:.18em;font-weight:800}
 .footer-dev-txt{background:linear-gradient(180deg,#F0F0F0,#A8A8A8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.footer-dev-jx{background:linear-gradient(180deg,#E8C86A,#C9A84C);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.footer-dev-co{background:linear-gradient(180deg,#E8C86A,#C9A84C);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+/* Enlace a la web de JX Enterprise, con un brillo que pasa de derecha a
+   izquierda cada 4 s, con un leve resplandor dorado al pasar (con el
+   mouse encima brilla seguido). Mismo dorado de siempre; el destello es
+   un dorado casi blanco. El degradado va en el enlace (no en JX y en Enterprise por
+   separado) para que el brillo cruce las dos palabras seguidas.
+   js/cookies.js lo pausa (.jx-quieto) mientras el pie no se ve. */
+.footer-dev-link{
+  display:inline-block;padding:.15rem .1rem;border-radius:3px;text-decoration:none;
+  background:
+    linear-gradient(105deg,transparent 36%,rgba(255,248,225,.9) 45%,#FFFFFF 50%,rgba(255,248,225,.9) 55%,transparent 64%),
+    linear-gradient(180deg,#E8C86A,#C9A84C);
+  background-size:250% 100%,100% 100%;
+  background-position:0% 0,0 0;background-repeat:no-repeat;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:jxBrillo 4s ease-in-out infinite;
+  transition:filter .25s ease;
+}
+.footer-dev-link.jx-quieto{animation-play-state:paused}
+.footer-dev-link:hover,.footer-dev-link:focus-visible{animation-duration:1.4s}
+.footer-dev-link:focus-visible{outline:1px dashed #C9A84C;outline-offset:3px}
+@keyframes jxBrillo{
+  0%{background-position:0% 0,0 0;filter:none}
+  17%{filter:drop-shadow(0 0 5px rgba(232,200,106,.7))}
+  35%,100%{background-position:100% 0,0 0;filter:none}
+}
+@media (prefers-reduced-motion:reduce){ .footer-dev-link{animation:none} }
 
 /* ── SECCIÓN DE UBICACIÓN Y MAPA ────────────────────────────────
    El mapa a la izquierda y los datos a la derecha. El iframe no se

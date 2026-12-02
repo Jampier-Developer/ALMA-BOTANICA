@@ -12,7 +12,7 @@ con transparencia se funden sobre el marfil de la marca.
 from PIL import Image
 import os, glob, shutil
 
-RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'sitio'))
 DESTINO = os.path.join(os.path.dirname(__file__), 'img')
 MARFIL = (251, 246, 234)     # --bg de css/reset.css
 ANCHO_MAX = 1100             # de sobra para 300 ppp en A4

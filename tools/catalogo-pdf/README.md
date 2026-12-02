@@ -1,16 +1,16 @@
 # Generador del catálogo en PDF
 
-Arma `catalogo-alma-botanica.pdf` (el que está en la raíz del sitio) a
+Arma `catalogo-alma-botanica.pdf` (el que está en `sitio/`) a
 partir de los datos que ya viven en la web, para que el PDF y la página
 nunca digan cosas distintas:
 
-- los productos y sus precios salen de `PRODUCTS[]` en `js/forms.js`
-- las fotos salen de `img/`
-- los colores y las tipografías son los de `css/reset.css`
+- los productos y sus precios salen de `PRODUCTS[]` en `sitio/js/forms.js`
+- las fotos salen de `sitio/img/`
+- los colores y las tipografías son los de `sitio/css/reset.css`
 
-**Esta carpeta no forma parte del sitio.** Cloudflare Pages la publica
-porque publica todo, pero ninguna página la enlaza y no contiene nada
-privado. Si algún día estorba, se borra y el sitio sigue igual.
+**Esta carpeta no forma parte del sitio** y, desde la v1.7, tampoco se
+publica: Cloudflare Pages solo publica `sitio/`. Si algún día estorba, se
+borra y el sitio sigue igual.
 
 ## Cuándo hay que volver a generarlo
 
@@ -31,8 +31,8 @@ Hace falta Node y Python con Pillow. Desde esta carpeta:
 npm install playwright          # solo la primera vez
 pip install Pillow              # solo la primera vez
 
-node extraer-productos.js       # js/forms.js  -> products.json
-python3 preparar-imagenes.py    # img/*.webp   -> img/*.jpg (+ el logo en png)
+node extraer-productos.js       # sitio/js/forms.js -> products.json
+python3 preparar-imagenes.py    # sitio/img/*.webp  -> img/*.jpg (+ el logo en png)
 node descargar-fuentes.js       # Google Fonts -> fonts-embed.css
 node build.js                   # todo lo anterior -> catalogo.html
 node check.js                   # avisa si alguna página corta texto
@@ -40,10 +40,10 @@ node render.js                  # catalogo.html -> Catalogo-Alma-Botanica.pdf
 python3 poner-metadata.py       # título y autor dentro del PDF
 ```
 
-Y se copia el resultado a la raíz:
+Y se copia el resultado a `sitio/`:
 
 ```bash
-cp Catalogo-Alma-Botanica.pdf ../../catalogo-alma-botanica.pdf
+cp Catalogo-Alma-Botanica.pdf ../../sitio/catalogo-alma-botanica.pdf
 ```
 
 > `render.js` y `check.js` apuntan a un Chromium concreto en

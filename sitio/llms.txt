@@ -81,4 +81,4 @@ confirme por WhatsApp al hacer el pedido.
 
 ---
 
-Sitio desarrollado por JX Company.
+Sitio desarrollado por JX Enterprise: https://jx-enterprise.pages.dev/
