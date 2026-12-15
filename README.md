@@ -8,7 +8,7 @@
 [![CSS](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)](/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](/)
 
-**🌐 URL en vivo:** [alma-botanica.store](https://alma-botanica.store/) · **Última actualización:** 1 de diciembre de 2026 (hora de Colombia)
+**🌐 URL en vivo:** [alma-botanica.store](https://alma-botanica.store/) · **Última actualización:** 15 de diciembre de 2026 (hora de Colombia)
 
 ---
 
@@ -16,7 +16,16 @@
 
 > **Para quien retome esto más adelante (persona o sesión nueva): empieza por aquí.**
 
-**Última sesión de trabajo:** 1 de diciembre de 2026 — **v1.7.**
+**Última sesión de trabajo:** 15 de diciembre de 2026 — **v1.8: Navidad.**
+Tema de Navidad hecho igual que el de Halloween: entrada "Noche de nieve"
+con un muñeco de nieve (brazos de romero, gorro de Papá Noel) que saluda y
+se ríe si lo tocan, nieve cayendo, guirnaldas de luces, árbol de romero,
+acebo, esferas que se mecen, gorros en el logo y en el botón de WhatsApp
+y 404 "¡Brrr! Esta página se congeló". **Se apaga solo al terminar el 6 de
+enero de 2027.** Ver "Navidad 2026".
+**Versión publicada al cerrar:** v1.8 (ver el historial en "Versión de la página")
+
+**Sesión anterior (1 de diciembre de 2026, v1.7):**
 1. **El crédito del pie es un enlace:** "Diseño y desarrollo: **JX
    Enterprise**" (antes decía "JX Company") lleva a la web de JX,
    `https://jx-enterprise.pages.dev/`, con un maletín dorado al lado y un
@@ -30,7 +39,6 @@
    despliegue".
 **Antes (30 oct, v1.5 y v1.6):** botón **"Descargar la app"** al lado del
 carrito y el tema de Halloween, que reemplazó al anuncio en video.
-**Versión publicada al cerrar:** v1.7 (ver el historial en "Versión de la página")
 
 **Sesión anterior (14 y 15 de octubre de 2026, v1.3 y v1.4):** revisión completa del sitio; página más corta; arreglo de
 los fallos del carrito; textos de productos, kits, preguntas frecuentes y
@@ -103,6 +111,7 @@ Ninguna pendiente. Si surgen nuevas, este es el sitio para anotarlas.
 - [Qué puede hacer la página](#-qué-puede-hacer-la-página)
 - [WhatsApp: todo mensaje dice que viene de la página](#-whatsapp-todo-mensaje-dice-que-viene-de-la-página)
 - [Instalar la página como app](#-instalar-la-página-como-app)
+- [Navidad 2026](#-navidad-2026)
 - [Halloween 2026 (ya quitado)](#-halloween-2026-ya-quitado)
 - [El anuncio en video que hubo](#-el-anuncio-en-video-que-hubo-sep--oct-2026)
 - [Características del sitio](#-características-del-sitio)
@@ -276,7 +285,7 @@ Por eso el sitio funciona así:
 2. **Hasta que no elija, no se carga la medición ni el mapa**: ni Google Analytics, ni ContentSquare, ni el mapa de Google. El botón «Ver mapa» de la sección de ubicación carga **solo el mapa**, como un sí puntual, sin guardar ninguna decisión ni activar la medición.
 3. Si acepta, se activan en ese momento. Si rechaza, no se activa nada y el banner no vuelve a aparecer.
 4. La decisión se guarda en su propio navegador y puede cambiarla cuando quiera con el enlace **"Configuración de cookies"** que está en el pie de todas las páginas.
-5. Si hay una entrada a pantalla completa delante (hoy no hay ninguna; la última fue el fantasma de Halloween 2026), el banner **espera a que termine**: `js/cookies.js` mira `html.intro-activa` y sale al recibir `alma:intro-terminada` (o a los 12 s, pase lo que pase). Nunca hay nada encima del banner mientras se pide el consentimiento.
+5. Si hay una entrada a pantalla completa delante (en diciembre de 2026, la del muñeco de nieve de Navidad; antes, el fantasma de Halloween 2026), el banner **espera a que termine**: `js/cookies.js` mira `html.intro-activa` y sale al recibir `alma:intro-terminada` (o a los 12 s, pase lo que pase). Nunca hay nada encima del banner mientras se pide el consentimiento.
 
 Lo que el propio sitio guarda en el navegador para que funcionen el carrito, los datos de entrega, el aviso de pedidos recientes y el modo sin internet **no** pasa por el banner: se queda en el dispositivo y está declarado, uno por uno, en la tabla de `cookies.html`.
 
@@ -405,7 +414,8 @@ ALMA-BOTANICA/
     │   ├── reset.css           # Variables CSS globales y reset base
     │   ├── layout.css          # Estilos de index.html
     │   ├── legal.css           # Estilos de las 4 páginas legales y la 404
-    │   └── catalogo.css        # Estilos exclusivos de catalogo.html
+    │   ├── catalogo.css        # Estilos exclusivos de catalogo.html
+    │   └── navidad.css         # Tema de Navidad 2026 (solo pinta del 1 dic al 6 ene)
     │
     ├── js/
     │   ├── forms.js            # Array PRODUCTS[], modales. Lo comparte en
@@ -426,6 +436,8 @@ ALMA-BOTANICA/
     │   ├── resenas-datos.js    # ← LAS RESEÑAS (las pone Rosa)
     │   ├── extras.js           # Comparador, regalo y datos de entrega
     │   ├── pwa.js              # Registra sw.js y maneja el botón "Descargar la app"
+    │   ├── navidad.js          # Tema de Navidad 2026: se enciende y se apaga solo
+    │   │                       # por fecha (va SIN defer en las 7 páginas)
     │   ├── analytics.js        # Google Analytics (lo carga cookies.js)
     │   ├── hotjar.js           # ContentSquare/Hotjar (lo carga cookies.js)
     │   ├── catalogo.js         # Saludo personalizado en catalogo.html
@@ -611,6 +623,47 @@ Cómo está hecho:
 
 ---
 
+## 🎄 Navidad 2026
+
+Del **1 de diciembre de 2026 al 6 de enero de 2027** (Reyes) la página
+lleva tema de Navidad. **Se apaga solo** a la medianoche del 6 al 7 de
+enero (hora de Colombia), aunque nadie toque el código. Está hecho igual
+que Halloween 2026 y usa los mismos ganchos (`html.intro-activa`,
+`alma:intro-terminada`, `.intro-capa.open`). Son dos archivos:
+`js/navidad.js` y `css/navidad.css`; todos los estilos cuelgan de
+`html.navidad`, así que fuera de fechas no pintan nada. **No guarda nada en
+el navegador**, así que la política de cookies no cambia.
+
+**Qué trae:**
+
+| Dónde | Qué |
+|---|---|
+| **Entrada "Noche de nieve"** (solo portada) | Cielo de noche con estrellas y la estrella de Belén, nieve cayendo (un `<canvas>`), guirnalda de luces arriba, suelo nevado con un árbol de romero en su matera y dos regalos. En el centro, un **muñeco de nieve** con brazos de romero, bufanda roja con rayas doradas y gorro de Papá Noel: saluda, parpadea y dice "¡Jo, jo, jo!". Si lo tocan, da un saltito, se ríe y dice otra frase. Sale al entrar y al recargar, **no** al volver desde otra página del sitio ni con Atrás. Se cierra sola a los 5 s (hasta 11 s si se juega con él), con "Saltar", tocando fuera o con Escape |
+| **Portada** | Píldora roja "Edición Navidad", guirnalda de luces bajo el menú, gorro de Papá Noel en el logo, florecitas de la foto → 🎄 ❄️ 🎁, nieve sobre las fotos de los 12 productos, ramitos de acebo y romero en las esquinas de las secciones, esferas que se mecen colgadas de su cinta, ❀ de los encabezados → ❄, barra de progreso roja, dorada y verde |
+| **Todas las páginas** | Nieve suave cayendo (no atrapa toques; queda por debajo del menú, del botón de WhatsApp y de las ventanas), guirnalda en el borde del pie oscuro y el saludo "¡Feliz Navidad y próspero 2027 de parte de Rosa y Alma Botánica!" |
+| **Botón de WhatsApp** | Gorro de Papá Noel que se mece (va dentro del botón, así lo sigue al crecer y al subir con el banner de cookies) |
+| **Políticas y catálogo** | Ramitos y esferas |
+| **404** | "¡Brrr! Esta página se congeló", con el muñeco (que también se ríe al tocarlo) |
+
+En celulares (hasta 600px) se quitan las esferas de más para que no tapen
+los títulos. Con "menos movimiento" activado en el teléfono no cae nieve
+en la página, la de la entrada se queda quieta y nada se mece ni titila.
+
+**Para verlo fuera de fechas:** `?navidad=1` (por ejemplo
+`alma-botanica.store/?navidad=1`).
+
+**Para quitarlo** (después del 6 de enero, cuando ya se apagó solo):
+borrar `sitio/js/navidad.js` y `sitio/css/navidad.css`, y en el `<head>`
+de las 7 páginas las dos líneas que los enlazan, con su comentario
+"NAVIDAD 2026". Luego subir la versión (ver "Cosas que hay que recordar
+al editar").
+
+**Para repetirlo en diciembre de 2027:** cambiar `INICIO` y `FIN` al
+principio de `js/navidad.js` y el "2027" de los saludos (la entrada y el
+pie) por el año que viene.
+
+---
+
 ## 🎃 Halloween 2026 (ya quitado)
 
 Del 24 de octubre al 2 de noviembre de 2026 (v1.6) la página tuvo un tema de
@@ -687,7 +740,7 @@ y volver a poner los bloques de `index.html`, `js/interactions.js` y
 ## 🏷️ Versión de la página
 
 En la portada, encima de la píldora de "100% Natural", hay un distintivo
-pequeño: **🌿 v1.7**. Sirve para saber de un vistazo qué versión está
+pequeño: **🌿 v1.8**. Sirve para saber de un vistazo qué versión está
 publicada, sin tener que mirar el repositorio.
 
 ### Dónde se cambia
@@ -695,8 +748,8 @@ publicada, sin tener que mirar el repositorio.
 **Un solo sitio.** En `index.html`, dentro de `.hero-content`:
 
 ```html
-<span class="version-pill" title="Versión publicada el 1 de diciembre de 2026">
-  <span aria-hidden="true">🌿</span> v1.7
+<span class="version-pill" title="Versión publicada el 15 de diciembre de 2026">
+  <span aria-hidden="true">🌿</span> v1.8
 </span>
 ```
 
@@ -720,7 +773,7 @@ historial de abajo cuenta qué trajo.
 
 | Cuánto sube | Cuándo |
 |---|---|
-| **v1.7 → v1.8** | Cualquier publicación: una función nueva, un arreglo, un texto, un precio |
+| **v1.8 → v1.9** | Cualquier publicación: una función nueva, un arreglo, un texto, un precio |
 | **v1.x → v2.0** | Solo un rediseño grande o un cambio de fondo en cómo funciona la página |
 
 ### Al subir la versión, acuérdate de
@@ -734,6 +787,7 @@ historial de abajo cuenta qué trajo.
 
 | Versión | Fecha | Qué trajo |
 |---|---|---|
+| **v1.8** | 15 dic 2026 | **Navidad.** Entrada "Noche de nieve" a pantalla completa con un muñeco de nieve de brazos de romero y gorro de Papá Noel (dice "¡Jo, jo, jo!", se ríe si lo tocas), nieve cayendo, estrella de Belén, guirnalda de luces, árbol de romero y regalos; sale al entrar y al recargar, no al volver desde otra página del sitio. Nieve suave en las 7 páginas, guirnaldas en la portada y en el pie, ramitos de acebo y romero, esferas que se mecen, nieve sobre las fotos de producto, gorros en el logo y en el botón de WhatsApp, píldora "Edición Navidad", saludo del pie y 404 "¡Brrr! Esta página se congeló". Todo se apaga solo al terminar el 6 de enero de 2027. Ver "Navidad 2026". |
 | **v1.7** | 1 dic 2026 | **El crédito del pie lleva a la web de JX.** "Diseño y desarrollo: JX Company" pasa a "Diseño y desarrollo: **JX Enterprise**" y "JX Enterprise" es un enlace a `https://jx-enterprise.pages.dev/` (otra pestaña), con un maletín dorado al lado y un brillo que va y vuelve cada 5 s: al pasar por el maletín, este se mece hacia donde va el brillo. Mismos colores; se pausa cuando el pie no está en pantalla y Analytics cuenta los clics (`visita_jx`). En las 7 páginas. **Fuera el código de Halloween** (ya apagado desde el 2 de noviembre). **El sitio publicado pasa a la carpeta `sitio/`**: en la raíz quedan la documentación, `functions/` y `tools/`; Cloudflare Pages publica `sitio/`. |
 | **v1.6** | 30 oct 2026 | **Halloween.** Entrada "Noche de niebla" a pantalla completa con un fantasmita (luna, niebla, murciélagos, calabazas; dice "¡Buuu!", se asusta si lo tocas) al entrar y al recargar, pero no al volver desde otra página del sitio. Decoración completa de la portada, telarañas y arañas en las 7 páginas (secciones, fotos y algunas tarjetas de producto), fantasmita que se asoma tras el botón de WhatsApp y 404 "Un fantasma se llevó esta página". El banner de cookies y el aviso de pedidos esperan a que acabe la entrada. Todo se apaga solo el 2 de noviembre. **Se quita el anuncio en video** (código, video, regla de caché y fila de la política de cookies; ver "El anuncio en video que hubo"). Además: en computador el titular decía "secretobotánico", todo junto, porque el salto de línea forzado solo existe en celular; ahora lleva su espacio. |
 | **v1.5** | 30 oct 2026 | **Botón "Descargar la app" al lado del carrito**, solo en celulares y tabletas (hasta 950px). Donde el navegador deja instalar con un toque (Chrome o Samsung en Android) abre su ventana de instalar; donde no (iPhone siempre), una ventanita con los pasos: Compartir → Agregar a inicio en iPhone, menú ⋮ → Instalar aplicación en Android. No sale si la página ya se abrió como app. **Se quita el aviso automático** de abajo ("Tenla siempre a mano"), que salía solo cuando el navegador quería; con él se va `botanica_instalar_no` (fuera de la política de cookies, que cambia de fecha). Para que el botón quepa, el menú se ajusta: el botón Catálogo se esconde hasta 950px, "Ver productos" hasta 560px, y en celulares de 320 a 380px los círculos del menú bajan a 36px. Así "Alma Botánica" ya no se parte en dos o tres líneas en ningún ancho (antes pasaba entre 901 y 950px). |

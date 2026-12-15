@@ -87,7 +87,7 @@
   } catch (_) {}
 
   /* No se arranca hasta que la pantalla quede libre: ni la entrada a
-     pantalla completa (html.intro-activa; hoy no hay ninguna)
+     pantalla completa (html.intro-activa; en diciembre de 2026, la de Navidad)
      ni el banner de cookies, que sale justo después de ella. */
   function arrancar() { relojes.push(setTimeout(pintar, PRIMERO_MS)); }
   function mirarBanner() {
